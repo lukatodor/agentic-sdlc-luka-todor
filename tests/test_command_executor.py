@@ -1,0 +1,21 @@
+from mars_rover.executor import execute
+from mars_rover.grid import GridRules
+from mars_rover.mission import Mission
+from mars_rover.rover import Heading, RoverState
+
+
+def test_nav_be_001_3_s1_given_ffrff_when_execute_then_final_state_mission_unchanged():
+    # GIVEN
+    mission = Mission(
+        grid=GridRules(width=5, height=4, obstacles=frozenset()),
+        start=RoverState(x=1, y=1, heading=Heading.N),
+        commands="FFRFF",
+    )
+    original = mission
+
+    # WHEN
+    result = execute(mission)
+
+    # THEN
+    assert result == RoverState(x=3, y=3, heading=Heading.E)
+    assert mission == original

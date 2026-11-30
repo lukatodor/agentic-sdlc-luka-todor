@@ -1,0 +1,14 @@
+from mars_rover.mission import Mission
+from mars_rover.rover import RoverState
+
+
+def execute(mission: Mission) -> RoverState:
+    state = mission.start
+    for command in mission.commands:
+        if command == "F":
+            moved = state.move_forward()
+            if mission.grid.can_enter((moved.x, moved.y)):
+                state = moved
+        elif command == "R":
+            state = state.turn_right()
+    return state
