@@ -39,53 +39,76 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ---
 
-## API-INFRA-001.1: Deployment
+## API-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, sections [7.1](../../architecture/07-deployment-view.md#71-deployment-diagram), [7.2](../../architecture/07-deployment-view.md#72-aws-environment), [7.4](../../architecture/07-deployment-view.md#74-building-block-placement) and [7.5](../../architecture/07-deployment-view.md#75-deployment-and-operations); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-The HTTP API, Lambda function, execution role, and CloudWatch log group are defined in one AWS SAM template. The Lambda package includes the Lambda Adapter and the Navigation Engine.
-
-### API-INFRA-001.1-S1: Deploy the API stack
+### API-INFRA-001.1-S1: Build image with Lambda adapter code
 
 **GIVEN**
-* An AWS account and the AWS SAM CLI are configured
-* The SAM template defines the API Gateway HTTP API route, Lambda function, IAM execution role, and stack output for the API endpoint
+* The Lambda adapter code is present in `src/mars_rover/`
+* The repository contains the `Dockerfile`
 
 **WHEN**
-* The operator runs `sam build` and `sam deploy`
+* The operator runs `docker build -t kata-tests .` from the repository root
 
 **THEN**
-* The stack deploys without errors
-* The stack output contains the HTTPS API endpoint URL
+* The command exits with code 0
+* A Docker image tagged `kata-tests` is available locally
 
-## API-INFRA-001.2: Data store
+## API-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers); `architecture/08-cross-cutting-concepts.md`, section [8.5](../../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: missions are self-contained and there is no storage container.
-
-## API-INFRA-001.3: Event handling
-
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.1](../../architecture/06-runtime-view.md#61-execute-a-mission-over-https)
-
-Not applicable: API Gateway invokes the Lambda adapter synchronously per request; no asynchronous events are published.
-
-## API-INFRA-001.4: Monitoring and observability
-
-**Architecture:** `architecture/07-deployment-view.md`, section [7.2](../../architecture/07-deployment-view.md#72-aws-environment); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
-
-The Lambda adapter uses the standard Python logger; AWS Lambda sends logs to the CloudWatch log group.
-
-### API-INFRA-001.4-S1: Request acceptance is logged
+### API-INFRA-001.2-S1: Run Lambda adapter tests in the container
 
 **GIVEN**
-* The API stack is deployed with CloudWatch Logs enabled
+* The `kata-tests` Docker image has been built successfully
+* The repository contains `tests/test_lambda_adapter.py`
 
 **WHEN**
-* A valid mission request is accepted by the Lambda adapter
+* The operator runs `docker run --rm kata-tests`
 
 **THEN**
-* A log entry recording mission acceptance and the request identifier appears in the function's CloudWatch log group
+* The container runs `pytest tests/ -v --tb=short`
+* Tests in `tests/test_lambda_adapter.py` pass
+* The command exits with code 0
+
+## API-INFRA-001.3: Dependencies install correctly
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### API-INFRA-001.3-S1: Pinned pytest installs during image build
+
+**GIVEN**
+* `requirements.txt` contains `pytest==8.3.4`
+* No new dependency is needed for API-STORY-001 Lambda adapter handling
+
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
+
+**THEN**
+* The build executes `pip install --no-cache-dir -r requirements.txt`
+* `pytest==8.3.4` is installed in the image
+* The command exits with code 0
+
+## API-INFRA-001.4: Project structure supports pytest discovery
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### API-INFRA-001.4-S1: Pytest discovers Lambda adapter tests and imports mars_rover
+
+**GIVEN**
+* The repository contains `src/mars_rover/` and `tests/test_lambda_adapter.py`
+* The `kata-tests` Docker image sets `PYTHONPATH=/app/src`
+
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
+
+**THEN**
+* Pytest collects tests from `tests/test_lambda_adapter.py`
+* Imports from `mars_rover` resolve without `ModuleNotFoundError`
+* The command exits with code 0
 
 ---
 
@@ -145,7 +168,7 @@ The HTTP client is the user-facing interface for API stories.
 
 ## Implementation Order
 
-1. API-INFRA-001.1, API-INFRA-001.4
+1. API-INFRA-001.1, API-INFRA-001.2, API-INFRA-001.3, API-INFRA-001.4
 2. API-BE-001.1, API-BE-001.2
 3. API-FE-001.1
 4. API-STORY-001 end to end (S1, S2)

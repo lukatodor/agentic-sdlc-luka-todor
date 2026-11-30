@@ -2,6 +2,7 @@
 
 Stories derived from the architecture in `architecture/` (arc42).
 Story IDs follow `{DOMAIN}-STORY-{N}`, `{DOMAIN}-{FE|BE|INFRA}-{N}.{X}` and `{STORY-ID}-S{N}`.
+INFRA stories target the local Docker environment described in [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata).
 
 ## Domains
 

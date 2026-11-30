@@ -39,29 +39,76 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ---
 
-## MISSION-INFRA-001.1: Deployment
+## MISSION-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, sections [7.2](../../architecture/07-deployment-view.md#72-aws-environment) and [7.4](../../architecture/07-deployment-view.md#74-building-block-placement); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: mission validation is part of the shared engine/model package bundled by NAV-INFRA-001.1 and API-INFRA-001.1; no separate deployment artifact is required.
+### MISSION-INFRA-001.1-S1: Build image with mission validation code
 
-## MISSION-INFRA-001.2: Data store
+**GIVEN**
+* The mission validation code is present in `src/mars_rover/`
+* The repository contains the `Dockerfile`
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers); `architecture/08-cross-cutting-concepts.md`, section [8.5](../../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
 
-Not applicable: missions are self-contained and there is no storage container.
+**THEN**
+* The command exits with code 0
+* A Docker image tagged `kata-tests` is available locally
 
-## MISSION-INFRA-001.3: Event handling
+## MISSION-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: validation is performed synchronously in-process before engine execution; no events are published.
+### MISSION-INFRA-001.2-S1: Run mission validation tests in the container
 
-## MISSION-INFRA-001.4: Monitoring and observability
+**GIVEN**
+* The `kata-tests` Docker image has been built successfully
+* The repository contains `tests/test_mission.py`
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
 
-Not applicable: validation rejection logging is covered by adapter monitoring (NAV-INFRA-001.4 for unexpected failures; API-INFRA-001.4/API-STORY-003 for API request handling). The engine model itself performs no I/O or logging.
+**THEN**
+* The container runs `pytest tests/ -v --tb=short`
+* Tests in `tests/test_mission.py` pass
+* The command exits with code 0
+
+## MISSION-INFRA-001.3: Dependencies install correctly
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### MISSION-INFRA-001.3-S1: Pinned pytest installs during image build
+
+**GIVEN**
+* `requirements.txt` contains `pytest==8.3.4`
+* No new dependency is needed for MISSION-STORY-001 mission validation
+
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
+
+**THEN**
+* The build executes `pip install --no-cache-dir -r requirements.txt`
+* `pytest==8.3.4` is installed in the image
+* The command exits with code 0
+
+## MISSION-INFRA-001.4: Project structure supports pytest discovery
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### MISSION-INFRA-001.4-S1: Pytest discovers mission tests and imports mars_rover
+
+**GIVEN**
+* The repository contains `src/mars_rover/` and `tests/test_mission.py`
+* The `kata-tests` Docker image sets `PYTHONPATH=/app/src`
+
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
+
+**THEN**
+* Pytest collects tests from `tests/test_mission.py`
+* Imports from `mars_rover` resolve without `ModuleNotFoundError`
+* The command exits with code 0
 
 ---
 
