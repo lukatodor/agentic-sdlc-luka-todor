@@ -1,6 +1,4 @@
-from dataclasses import dataclass, replace
-
-from mars_rover.rover import RoverState
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -9,5 +7,5 @@ class GridRules:
     height: int
     obstacles: frozenset[tuple[int, int]] = frozenset()
 
-    def move_forward(self, rover: RoverState) -> RoverState:
-        return replace(rover, x=rover.x + 1)
+    def can_enter(self, cell: tuple[int, int]) -> bool:
+        return True

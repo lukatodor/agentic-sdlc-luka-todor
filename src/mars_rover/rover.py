@@ -21,3 +21,6 @@ class RoverState:
 
     def turn_left(self) -> Self:
         return replace(self, heading=Heading.W)
+
+    def move_forward(self) -> Self:
+        return replace(self, x=self.x + 1)
