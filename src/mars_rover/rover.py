@@ -18,3 +18,6 @@ class RoverState:
 
     def turn_right(self) -> Self:
         return replace(self, heading=Heading.E)
+
+    def turn_left(self) -> Self:
+        return replace(self, heading=Heading.W)
