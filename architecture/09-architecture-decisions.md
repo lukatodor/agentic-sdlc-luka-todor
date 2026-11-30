@@ -106,3 +106,25 @@ also unspecified by the kata.
   updates to both adapters, the engine model and the tests.
 - Commands are a compact string rather than an array; adapters bound input size.
 - The kata needs no schema version field; adding one later requires a new ADR.
+
+## ADR-004: Local Docker as the Build and Test Environment for the Kata
+
+**Status:** Accepted
+
+**Context:**
+The course implements the kata with strict TDD before any cloud deployment.
+Tests must run the same way locally, in the pre-commit hook and in CI.
+The AWS stack from ADR-001 is planned for the final project.
+
+**Decision:**
+- The kata is built and tested in a Docker image (`python:3.12-slim`, pytest)
+- `docker build` and `docker run` are the INFRA targets for user stories
+- AWS deployment (Lambda, API Gateway, SAM) is deferred to the final project
+
+**Rationale:**
+- One reproducible environment for developers, the pre-commit hook and GitHub Actions
+- No cloud account or cost is needed to implement and verify the kata
+
+**Consequences:**
+- INFRA stories describe Docker build, test execution, dependencies and test discovery
+- ADR-001 remains the target deployment and is revisited in the final project

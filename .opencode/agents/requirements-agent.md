@@ -122,13 +122,14 @@ Rules for every bundle:
 
 ## INFRA Story Requirements
 
-Every bundle has exactly these four INFRA sub-stories, adapted to the architecture:
-1. `{DOMAIN}-INFRA-{N}.1` Deployment: how the code is packaged and deployed (AWS SAM, Lambda, API Gateway, local CLI)
-2. `{DOMAIN}-INFRA-{N}.2` Data store
-3. `{DOMAIN}-INFRA-{N}.3` Event handling
-4. `{DOMAIN}-INFRA-{N}.4` Monitoring and observability (CloudWatch logs and metrics)
+INFRA stories target the local Docker environment (ADR-004), not AWS Lambda, API Gateway, SAM or CloudFormation.
+Every bundle has exactly these four INFRA sub-stories, each with a GIVEN-WHEN-THEN scenario that names the exact command and the expected result:
+1. `{DOMAIN}-INFRA-{N}.1` Docker image builds: `docker build -t kata-tests .` succeeds
+2. `{DOMAIN}-INFRA-{N}.2` Test suite runs in the container: `docker run --rm kata-tests` runs pytest and exits with code 0
+3. `{DOMAIN}-INFRA-{N}.3` Dependencies install correctly: packages pinned in `requirements.txt` install during the build
+4. `{DOMAIN}-INFRA-{N}.4` Project structure supports pytest discovery: the package in `src/` is importable and tests in `tests/test_*.py` are collected
 
-If an area does not apply to the architecture, keep the sub-story, write "Not applicable" and give the reason with the chapter section or ADR that justifies it (e.g. no storage container, synchronous in-process calls).
+Reference `architecture/07-deployment-view.md`, section 7.3 and ADR-004.
 
 ## Architecture Reference Rules
 

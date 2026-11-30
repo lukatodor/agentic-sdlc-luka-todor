@@ -37,50 +37,76 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ---
 
-## NAV-INFRA-001.1: Package the Navigation Engine with the Lambda function
+## NAV-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, sections [7.2](../../architecture/07-deployment-view.md#72-aws-environment), [7.4](../../architecture/07-deployment-view.md#74-building-block-placement) and [7.5](../../architecture/07-deployment-view.md#75-deployment-and-operations); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-The engine is a Python 3.12 package bundled into the Lambda deployment artifact defined in the AWS SAM template.
-
-### NAV-INFRA-001.1-S1: Engine is importable in the deployed function
+### NAV-INFRA-001.1-S1: Build image with command execution code
 
 **GIVEN**
-* The SAM template references the Lambda Adapter with the engine package as a dependency
+* The command execution code is present in `src/mars_rover/`
+* The repository contains the `Dockerfile`
 
 **WHEN**
-* `sam build` and `sam deploy` run
+* The operator runs `docker build -t kata-tests .` from the repository root
 
 **THEN**
-* The stack deploys without errors
-* The Lambda function imports the engine without an `ImportError`
+* The command exits with code 0
+* A Docker image tagged `kata-tests` is available locally
 
-## NAV-INFRA-001.2: Data store
+## NAV-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers); `architecture/08-cross-cutting-concepts.md`, section [8.5](../../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: missions are self-contained and there is no storage container.
-
-## NAV-INFRA-001.3: Event handling
-
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
-
-Not applicable: adapters call the engine in-process and synchronously; no events are published.
-
-## NAV-INFRA-001.4: Monitoring of engine failures
-
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
-
-### NAV-INFRA-001.4-S1: Unexpected engine errors are logged
+### NAV-INFRA-001.2-S1: Run command executor tests in the container
 
 **GIVEN**
-* The Lambda function is deployed with CloudWatch Logs enabled
+* The `kata-tests` Docker image has been built successfully
+* The repository contains `tests/test_command_executor.py`
 
 **WHEN**
-* The engine raises an unexpected exception while executing a mission
+* The operator runs `docker run --rm kata-tests`
 
 **THEN**
-* A log entry with the exception type and the request ID appears in CloudWatch Logs
+* The container runs `pytest tests/ -v --tb=short`
+* Tests in `tests/test_command_executor.py` pass
+* The command exits with code 0
+
+## NAV-INFRA-001.3: Dependencies install correctly
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### NAV-INFRA-001.3-S1: Pinned pytest installs during image build
+
+**GIVEN**
+* `requirements.txt` contains `pytest==8.3.4`
+* No new dependency is needed for NAV-STORY-001 command execution
+
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
+
+**THEN**
+* The build executes `pip install --no-cache-dir -r requirements.txt`
+* `pytest==8.3.4` is installed in the image
+* The command exits with code 0
+
+## NAV-INFRA-001.4: Project structure supports pytest discovery
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### NAV-INFRA-001.4-S1: Pytest discovers command executor tests and imports mars_rover
+
+**GIVEN**
+* The repository contains `src/mars_rover/` and `tests/test_command_executor.py`
+* The `kata-tests` Docker image sets `PYTHONPATH=/app/src`
+
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
+
+**THEN**
+* Pytest collects tests from `tests/test_command_executor.py`
+* Imports from `mars_rover` resolve without `ModuleNotFoundError`
+* The command exits with code 0
 
 ---
 
@@ -166,7 +192,7 @@ The CLI is the user-facing interface of this system.
 
 ## Implementation Order
 
-1. NAV-INFRA-001.1, NAV-INFRA-001.4
+1. NAV-INFRA-001.1, NAV-INFRA-001.2, NAV-INFRA-001.3, NAV-INFRA-001.4
 2. NAV-BE-001.1, NAV-BE-001.2, NAV-BE-001.3
 3. NAV-FE-001.1
 4. NAV-STORY-001 end to end (S1, S2)
@@ -220,29 +246,76 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ---
 
-## NAV-INFRA-002.1: Package the Navigation Engine with the Lambda function
+## NAV-INFRA-002.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, sections [7.2](../../architecture/07-deployment-view.md#72-aws-environment), [7.4](../../architecture/07-deployment-view.md#74-building-block-placement) and [7.5](../../architecture/07-deployment-view.md#75-deployment-and-operations); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: covered by NAV-INFRA-001.1; blocked-move behavior adds no deployment artifact.
+### NAV-INFRA-002.1-S1: Build image with grid rules code
 
-## NAV-INFRA-002.2: Data store
+**GIVEN**
+* The grid rules and blocked-move code are present in `src/mars_rover/`
+* The repository contains the `Dockerfile`
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers); `architecture/08-cross-cutting-concepts.md`, section [8.5](../../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
 
-Not applicable: missions are self-contained and there is no storage container.
+**THEN**
+* The command exits with code 0
+* A Docker image tagged `kata-tests` is available locally
 
-## NAV-INFRA-002.3: Event handling
+## NAV-INFRA-002.2: Test suite runs in the container
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
-Not applicable: adapters call the engine in-process and synchronously; no events are published.
+### NAV-INFRA-002.2-S1: Run grid rules tests in the container
 
-## NAV-INFRA-002.4: Monitoring of engine failures
+**GIVEN**
+* The `kata-tests` Docker image has been built successfully
+* The repository contains `tests/test_grid_rules.py`
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
 
-Not applicable: covered by NAV-INFRA-001.4; blocked moves are normal no-op behavior, not failures.
+**THEN**
+* The container runs `pytest tests/ -v --tb=short`
+* Tests in `tests/test_grid_rules.py` pass
+* The command exits with code 0
+
+## NAV-INFRA-002.3: Dependencies install correctly
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### NAV-INFRA-002.3-S1: Pinned pytest installs during image build
+
+**GIVEN**
+* `requirements.txt` contains `pytest==8.3.4`
+* No new dependency is needed for NAV-STORY-002 blocked-move behavior
+
+**WHEN**
+* The operator runs `docker build -t kata-tests .` from the repository root
+
+**THEN**
+* The build executes `pip install --no-cache-dir -r requirements.txt`
+* `pytest==8.3.4` is installed in the image
+* The command exits with code 0
+
+## NAV-INFRA-002.4: Project structure supports pytest discovery
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### NAV-INFRA-002.4-S1: Pytest discovers grid rules tests and imports mars_rover
+
+**GIVEN**
+* The repository contains `src/mars_rover/` and `tests/test_grid_rules.py`
+* The `kata-tests` Docker image sets `PYTHONPATH=/app/src`
+
+**WHEN**
+* The operator runs `docker run --rm kata-tests`
+
+**THEN**
+* Pytest collects tests from `tests/test_grid_rules.py`
+* Imports from `mars_rover` resolve without `ModuleNotFoundError`
+* The command exits with code 0
 
 ---
 
@@ -328,7 +401,7 @@ Not applicable: covered by NAV-INFRA-001.4; blocked moves are normal no-op behav
 
 ## Implementation Order
 
-1. No new INFRA (covered by NAV-INFRA-001.1 and NAV-INFRA-001.4)
+1. NAV-INFRA-002.1, NAV-INFRA-002.2, NAV-INFRA-002.3, NAV-INFRA-002.4
 2. NAV-BE-002.1, NAV-BE-002.2, NAV-BE-002.3
 3. NAV-FE-002.1
 4. NAV-STORY-002 end to end (S1, S2, S3)
