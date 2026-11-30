@@ -17,7 +17,13 @@ class RoverState:
     heading: Heading
 
     def turn_right(self) -> Self:
-        return replace(self, heading=Heading.E)
+        turns = {
+            Heading.N: Heading.E,
+            Heading.E: Heading.S,
+            Heading.S: Heading.W,
+            Heading.W: Heading.N,
+        }
+        return replace(self, heading=turns[self.heading])
 
     def turn_left(self) -> Self:
         return replace(self, heading=Heading.W)

@@ -21,3 +21,23 @@ def test_nav_story_001_s1_given_ffrff_mission_when_executed_then_result_json(tmp
 
     # THEN
     assert result_json == '{"x": 3, "y": 3, "heading": "E"}'
+
+
+def test_nav_story_001_s2_given_rrr_mission_when_executed_then_result_json(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 2, "y": 1, "heading": "N"},
+                "commands": "RRR",
+            }
+        )
+    )
+
+    # WHEN
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 2, "y": 1, "heading": "W"}'
