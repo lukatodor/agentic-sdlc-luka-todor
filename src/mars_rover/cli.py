@@ -8,9 +8,8 @@ from mars_rover.mission import Mission
 from mars_rover.rover import Heading, RoverState
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = sys.argv[1:] if argv is None else argv
-    payload = json.loads(Path(args[0]).read_text())
+def run_mission_file(path: str) -> str:
+    payload = json.loads(Path(path).read_text())
     map_data = payload["map"]
     start_data = payload["start"]
     mission = Mission(
@@ -27,10 +26,12 @@ def main(argv: list[str] | None = None) -> int:
         commands=payload["commands"],
     )
     result = execute(mission)
-    result_json = json.dumps(
-        {"x": result.x, "y": result.y, "heading": result.heading.value}
-    )
-    print(result_json)
+    return json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    print(run_mission_file(args[0]))
     return 0
 
 
