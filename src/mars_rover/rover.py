@@ -10,23 +10,24 @@ class Heading(Enum):
     W = "W"
 
 
+_HEADINGS = (Heading.N, Heading.E, Heading.S, Heading.W)
+
+
 @dataclass(frozen=True)
 class RoverState:
     x: int
     y: int
     heading: Heading
 
+    def _turn(self, steps: int) -> Self:
+        index = _HEADINGS.index(self.heading)
+        return replace(self, heading=_HEADINGS[(index + steps) % len(_HEADINGS)])
+
     def turn_right(self) -> Self:
-        turns = {
-            Heading.N: Heading.E,
-            Heading.E: Heading.S,
-            Heading.S: Heading.W,
-            Heading.W: Heading.N,
-        }
-        return replace(self, heading=turns[self.heading])
+        return self._turn(1)
 
     def turn_left(self) -> Self:
-        return replace(self, heading=Heading.W)
+        return self._turn(-1)
 
     def move_forward(self) -> Self:
         deltas = {
