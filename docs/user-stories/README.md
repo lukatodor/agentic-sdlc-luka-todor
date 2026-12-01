@@ -20,12 +20,12 @@ INFRA stories target the local Docker environment described in [ADR-004](../../a
 | 1 | NAV-STORY-001 | Execute a command sequence and report the final cell and heading | NAV | 🔴 Core | ✅ | [navigation.md](navigation.md) |
 | 2 | NAV-STORY-002 | Skip forward moves blocked by obstacles or the map boundary | NAV | 🔴 Core | ✅ | [navigation.md](navigation.md) |
 | 3 | API-STORY-001 | Submit a mission over HTTPS and receive the result | API | 🔴 Core | ✅ | [api.md](api.md) |
-| 4 | CLI-STORY-001 | Run a mission from a JSON file | CLI | Supporting | ⬜ | |
+| 4 | CLI-STORY-001 | Run a mission from a JSON file | CLI | Supporting | ✅ | [cli.md](cli.md) |
 | 5 | MISSION-STORY-001 | Reject missions with a start cell or obstacles outside the map or a start cell on an obstacle | MISSION | Supporting | ✅ | [mission.md](mission.md) |
-| 6 | MISSION-STORY-002 | Reject unknown commands and headings | MISSION | Supporting | ⬜ | |
-| 7 | API-STORY-002 | Return a clear HTTP error for invalid requests | API | Supporting | ⬜ | |
-| 8 | CLI-STORY-002 | Report invalid mission files with an error message and a non-zero exit code | CLI | Supporting | ⬜ | |
-| 9 | API-STORY-003 | Monitor API errors and latency | API | Supporting | ⬜ | |
+| 6 | MISSION-STORY-002 | Reject unknown commands and headings | MISSION | Supporting | ✅ | [mission.md](mission.md) |
+| 7 | API-STORY-002 | Return a clear HTTP error for invalid requests | API | Supporting | ✅ | [api.md](api.md) |
+| 8 | CLI-STORY-002 | Report invalid mission files with an error message and a non-zero exit code | CLI | Supporting | ✅ | [cli.md](cli.md) |
+| 9 | API-STORY-003 | Monitor API errors and latency | API | Supporting | ✅ | [api.md](api.md) |
 
 ## Pareto Analysis
 
