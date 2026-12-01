@@ -18,19 +18,17 @@ def _error_response(status_code: int, code: str, message: str) -> dict:
 
 
 def mission_from_event(event: dict) -> Mission:
-    return Mission.from_payload(json.loads(event["body"]))
+    try:
+        payload = json.loads(event["body"])
+    except json.JSONDecodeError:
+        raise InvalidMissionError("malformed JSON in request body") from None
+    return Mission.from_payload(payload)
 
 
 def handler(event: dict, context: object) -> dict:
     try:
         mission = mission_from_event(event)
         result = execute(mission)
-    except json.JSONDecodeError:
-        _LOGGER.warning(
-            "mission rejected request_id=%s reason=malformed JSON in request body",
-            _request_id(event),
-        )
-        return _error_response(400, "INVALID_MISSION", "malformed JSON in request body")
     except InvalidMissionError as error:
         _LOGGER.warning(
             "mission rejected request_id=%s reason=%s",
