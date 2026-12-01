@@ -10,6 +10,25 @@ from mars_rover.rover import Heading, RoverState
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_api_infra_002_4_s1_given_image_when_discovered_then_imports_resolve():
+    # GIVEN
+    import importlib.util
+
+    mars_rover_spec = importlib.util.find_spec("mars_rover")
+    adapter_module = importlib.util.find_spec("mars_rover.lambda_adapter")
+    adapter_tests = REPO_ROOT / "tests" / "test_lambda_adapter.py"
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # WHEN
+    python_path = "PYTHONPATH=/app/src"
+
+    # THEN
+    assert mars_rover_spec is not None
+    assert adapter_module is not None
+    assert adapter_tests.exists()
+    assert python_path in dockerfile_text
+
+
 def test_api_infra_002_3_s1_given_requirements_when_build_then_pytest_pinned():
     # GIVEN
     requirements = REPO_ROOT / "requirements.txt"
