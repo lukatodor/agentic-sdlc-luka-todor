@@ -456,6 +456,24 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 * The adapter writes no result JSON to stdout
 * The adapter returns a non-zero exit code
 
+## CLI-BE-002.4: Reject an unreadable mission file
+
+**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+
+### CLI-BE-002.4-S1: Missing or directory mission path produces one INVALID_MISSION line on stderr
+
+**GIVEN**
+* The mission path passed to the CLI does not exist, or points to a directory instead of a file
+
+**WHEN**
+* The operator runs `python -m mars_rover.cli <path>`
+
+**THEN**
+* stderr contains exactly one line, starting with `INVALID_MISSION: cannot read mission file`
+* No traceback is printed
+* stdout is empty
+* The exit code is non-zero
+
 ---
 
 ## CLI-FE-002.1: Show a malformed-file error to the operator
@@ -497,6 +515,6 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 ## Implementation Order
 
 1. CLI-INFRA-002.1, CLI-INFRA-002.2, CLI-INFRA-002.3, CLI-INFRA-002.4
-2. CLI-BE-002.1, CLI-BE-002.2, CLI-BE-002.3
+2. CLI-BE-002.1, CLI-BE-002.2, CLI-BE-002.3, CLI-BE-002.4
 3. CLI-FE-002.1, CLI-FE-002.2
 4. CLI-STORY-002 end to end (S1, S2, S3, S4, S5)
