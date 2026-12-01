@@ -24,11 +24,17 @@ def mission_from_event(event: dict) -> Mission:
 def handler(event: dict, context: object) -> dict:
     try:
         mission = mission_from_event(event)
+        result = execute(mission)
     except json.JSONDecodeError:
         return _error_response(400, "INVALID_MISSION", "malformed JSON in request body")
     except InvalidMissionError as error:
         return _error_response(400, error.code, str(error))
-    result = execute(mission)
+    except Exception:
+        _LOGGER.error(
+            "mission failed request_id=%s reason=internal server error",
+            _request_id(event),
+        )
+        return _error_response(500, "INTERNAL_ERROR", "internal server error")
     _LOGGER.info("mission accepted request_id=%s", _request_id(event))
     body = json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
     return {"statusCode": 200, "headers": _JSON_HEADERS, "body": body}

@@ -175,6 +175,39 @@ def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_api_be_003_2_s1_given_null_body_when_handled_then_500_and_error_log(
+    caplog,
+):
+    # GIVEN
+    import logging
+
+    event = {
+        "requestContext": {"awsRequestId": "req-fail-1"},
+        "body": None,
+    }
+
+    # WHEN
+    with caplog.at_level(logging.INFO, logger="mars_rover"):
+        response = handler(event, None)
+
+    # THEN
+    failed = [
+        record
+        for record in caplog.records
+        if record.levelno == logging.ERROR
+        and record.message
+        == "mission failed request_id=req-fail-1 reason=internal server error"
+    ]
+    assert len(failed) == 1
+    assert response["statusCode"] == 500
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {"code": "INTERNAL_ERROR", "message": "internal server error"}
+    }
+    assert "Traceback" not in caplog.text
+    assert "Traceback" not in response["body"]
+
+
 def test_api_be_003_1_s1_given_accepted_mission_when_handled_then_info_log(
     caplog,
 ):
