@@ -142,3 +142,16 @@ def test_mission_infra_002_2_s1_given_image_when_run_then_mission_tests_pass():
     # THEN
     assert mission_tests.exists()
     assert command in dockerfile_text
+
+
+def test_mission_infra_002_3_s1_given_requirements_when_built_then_pytest_pinned():
+    # GIVEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+    requirements_text = (REPO_ROOT / "requirements.txt").read_text()
+
+    # WHEN
+    install_command = "RUN pip install --no-cache-dir -r requirements.txt"
+
+    # THEN
+    assert "pytest==8.3.4" in requirements_text
+    assert install_command in dockerfile_text
