@@ -155,3 +155,18 @@ def test_mission_infra_002_3_s1_given_requirements_when_built_then_pytest_pinned
     # THEN
     assert "pytest==8.3.4" in requirements_text
     assert install_command in dockerfile_text
+
+
+def test_mission_infra_002_4_s1_given_image_when_discovered_then_imports_resolve():
+    # GIVEN
+    mission_module = importlib.util.find_spec("mars_rover.mission")
+    mission_tests = REPO_ROOT / "tests" / "test_mission.py"
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # WHEN
+    python_path = "PYTHONPATH=/app/src"
+
+    # THEN
+    assert mission_module is not None
+    assert mission_tests.exists()
+    assert python_path in dockerfile_text
