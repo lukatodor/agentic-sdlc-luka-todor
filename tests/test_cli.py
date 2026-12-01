@@ -275,6 +275,19 @@ def test_cli_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
 
 
+def test_cli_infra_002_2_s1_given_image_when_run_then_cli_tests_pass():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert cli_tests.exists()
+    assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+
+
 def test_cli_infra_002_1_s1_given_cli_code_when_built_then_image():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
