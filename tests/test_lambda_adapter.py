@@ -52,3 +52,23 @@ def test_api_be_001_2_s1_given_canonical_event_when_handler_then_200_result():
     assert response["statusCode"] == 200
     assert response["headers"] == {"Content-Type": "application/json"}
     assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
+
+
+def test_api_fe_001_1_s1_given_canonical_mission_when_submitted_then_client_gets_json():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[2, 2], [3, 1]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFLFR",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
