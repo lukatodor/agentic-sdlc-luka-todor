@@ -118,6 +118,19 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.returncode != 0
 
 
+def test_cli_infra_001_2_s1_given_image_when_container_runs_then_cli_tests():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert cli_tests.exists()
+    assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+
+
 def test_cli_infra_001_1_s1_given_cli_code_when_built_then_image():
     # GIVEN
     dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
