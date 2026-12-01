@@ -10,6 +10,19 @@ from mars_rover.rover import Heading, RoverState
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    adapter_tests = REPO_ROOT / "tests" / "test_lambda_adapter.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert adapter_tests.exists()
+    assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+
+
 def test_api_infra_002_1_s1_given_validation_code_when_built_then_image():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
