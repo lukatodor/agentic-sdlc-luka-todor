@@ -233,6 +233,40 @@ def test_api_be_003_2_s1_given_null_body_when_handled_then_500_and_error_log(
     assert "Traceback" not in response["body"]
 
 
+def test_api_be_002_4_s1_given_rejected_mission_when_handled_then_warning_log(
+    caplog,
+):
+    # GIVEN
+    import logging
+
+    event = {
+        "requestContext": {"awsRequestId": "req-123"},
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        ),
+    }
+
+    # WHEN
+    with caplog.at_level(logging.INFO, logger="mars_rover"):
+        response = handler(event, None)
+
+    # THEN
+    rejected = [
+        record
+        for record in caplog.records
+        if record.levelno == logging.WARNING
+        and record.message
+        == "mission rejected request_id=req-123 reason=unknown command 'X' at index 2"
+    ]
+    assert len(rejected) == 1
+    assert "FFX" not in caplog.text
+    assert response["statusCode"] == 400
+
+
 def test_api_be_003_1_s1_given_accepted_mission_when_handled_then_info_log(
     caplog,
 ):
