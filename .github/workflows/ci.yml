@@ -10,6 +10,7 @@ on:
       - '.dockerignore'
       - 'requirements.txt'
       - 'pyproject.toml'
+      - 'examples/**'
       - '.github/workflows/ci.yml'
   pull_request:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - '.dockerignore'
       - 'requirements.txt'
       - 'pyproject.toml'
+      - 'examples/**'
       - '.github/workflows/ci.yml'
 
 permissions:

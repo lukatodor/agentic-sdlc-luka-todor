@@ -7,10 +7,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements.txt .
-COPY Dockerfile .
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY Dockerfile .
 COPY src/ src/
 COPY tests/ tests/
+COPY examples/ examples/
 
-CMD ["pytest", "tests/", "-v", "--tb=short"]
+CMD ["sh", "-c", "pytest tests/ -v --tb=short && python -m mars_rover.cli examples/mission.json"]

@@ -369,7 +369,8 @@ def test_cli_infra_002_2_s1_given_image_when_run_then_cli_tests_pass():
 
     # THEN
     assert cli_tests.exists()
-    assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+    assert "pytest tests/ -v --tb=short" in dockerfile_text
+    assert "CMD" in dockerfile_text
 
 
 def test_cli_be_002_3_s1_given_unknown_command_when_mapped_then_error_line(
@@ -469,7 +470,8 @@ def test_cli_infra_001_2_s1_given_image_when_container_runs_then_cli_tests():
 
     # THEN
     assert cli_tests.exists()
-    assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+    assert "pytest tests/ -v --tb=short" in dockerfile_text
+    assert "CMD" in dockerfile_text
 
 
 def test_cli_infra_001_1_s1_given_cli_code_when_built_then_image():
@@ -483,3 +485,26 @@ def test_cli_infra_001_1_s1_given_cli_code_when_built_then_image():
     # THEN
     assert cli_code.exists()
     assert all(entry in dockerfile_text for entry in build_inputs)
+
+
+def test_cli_infra_001_5_s1_given_passing_suite_when_run_then_example_mission():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    example_mission = REPO_ROOT / "examples" / "mission.json"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert example_mission.exists()
+    assert "COPY examples/ examples/" in dockerfile_text
+    cmd = (
+        'CMD ["sh", "-c", '
+        '"pytest tests/ -v --tb=short '
+        '&& python -m mars_rover.cli examples/mission.json"]'
+    )
+    assert cmd in dockerfile_text
+
+    from mars_rover.cli import run_mission_file
+
+    assert run_mission_file(str(example_mission)) == '{"x": 0, "y": 3, "heading": "N"}'
