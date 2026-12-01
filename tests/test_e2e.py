@@ -268,6 +268,35 @@ def test_mission_story_002_s2_given_unknown_heading_when_e2e_then_rejected(
     assert captured.err.strip() == "INVALID_MISSION: unknown heading 'Q'"
 
 
+def test_api_story_002_s1_given_unknown_command_when_submitted_then_400():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {
+            "code": "INVALID_MISSION",
+            "message": "unknown command 'X' at index 2",
+        }
+    }
+    assert "x" not in body
+    assert "y" not in body
+    assert "heading" not in body
+
+
 def test_cli_story_002_s1_given_malformed_json_when_run_then_rejected(tmp_path, capsys):
     # GIVEN
     mission_file = tmp_path / "mission.json"
