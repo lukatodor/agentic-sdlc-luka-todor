@@ -8,4 +8,4 @@ class GridRules:
     obstacles: frozenset[tuple[int, int]] = frozenset()
 
     def can_enter(self, cell: tuple[int, int]) -> bool:
-        return True
+        return cell not in self.obstacles
