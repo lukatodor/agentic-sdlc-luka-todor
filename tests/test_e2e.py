@@ -122,3 +122,23 @@ def test_api_story_001_s1_given_canonical_mission_when_posted_then_200_result():
     # THEN
     assert response["statusCode"] == 200
     assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
+
+
+def test_api_story_001_s2_given_free_map_when_posted_then_200_result():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFRFF",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 3, "y": 3, "heading": "E"}'
