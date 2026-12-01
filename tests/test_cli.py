@@ -275,6 +275,33 @@ def test_cli_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
 
 
+def test_cli_be_002_2_s1_given_missing_commands_when_checked_then_field_named(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"}}'
+    )
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for a payload missing commands")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    from mars_rover.cli import main
+
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == "INVALID_MISSION: missing field 'commands'"
+
+
 def test_cli_be_002_1_s1_given_malformed_json_when_parsed_then_invalid_mission(
     tmp_path, monkeypatch, capsys
 ):

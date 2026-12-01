@@ -21,6 +21,9 @@ class Mission:
 
     @classmethod
     def from_payload(cls, payload: dict) -> Self:
+        for field in ("map", "start", "commands"):
+            if field not in payload:
+                raise InvalidMissionError(f"missing field '{field}'")
         map_data = payload["map"]
         start_data = payload["start"]
         width = map_data["width"]
