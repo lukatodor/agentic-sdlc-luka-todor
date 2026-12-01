@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from mars_rover.executor import execute
-from mars_rover.mission import Mission
+from mars_rover.mission import InvalidMissionError, Mission
 
 
 def run_mission_file(path: str) -> str:
@@ -14,7 +14,12 @@ def run_mission_file(path: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    print(run_mission_file(args[0]))
+    try:
+        result = run_mission_file(args[0])
+    except InvalidMissionError as error:
+        print(f"{error.code}: {error}", file=sys.stderr)
+        return 1
+    print(result)
     return 0
 
 
