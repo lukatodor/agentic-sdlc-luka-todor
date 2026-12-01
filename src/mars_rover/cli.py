@@ -7,7 +7,10 @@ from mars_rover.mission import InvalidMissionError, Mission
 
 
 def run_mission_file(path: str) -> str:
-    payload = json.loads(Path(path).read_text())
+    try:
+        payload = json.loads(Path(path).read_text())
+    except json.JSONDecodeError:
+        raise InvalidMissionError("malformed JSON in mission file") from None
     result = execute(Mission.from_payload(payload))
     return json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
 

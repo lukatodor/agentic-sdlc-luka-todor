@@ -275,6 +275,30 @@ def test_cli_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
 
 
+def test_cli_be_002_1_s1_given_malformed_json_when_parsed_then_invalid_mission(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text("{")
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for a malformed mission file")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    from mars_rover.cli import main
+
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == ("INVALID_MISSION: malformed JSON in mission file")
+
+
 def test_cli_infra_002_4_s1_given_image_when_discovered_then_imports_resolve():
     # GIVEN
     import importlib.util
