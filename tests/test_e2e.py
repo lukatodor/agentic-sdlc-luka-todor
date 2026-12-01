@@ -331,6 +331,37 @@ def test_api_story_002_s4_given_missing_field_when_submitted_then_400():
     }
 
 
+def test_api_story_003_s2_given_warm_100_commands_when_submitted_then_accepted(
+    caplog,
+):
+    # GIVEN
+    import logging
+    import time
+
+    event = {
+        "requestContext": {"awsRequestId": "req-warm-1"},
+        "body": json.dumps(
+            {
+                "map": {"width": 100, "height": 100, "obstacles": []},
+                "start": {"x": 0, "y": 0, "heading": "N"},
+                "commands": "F" * 99 + "R",
+            }
+        ),
+    }
+
+    # WHEN
+    with caplog.at_level(logging.INFO, logger="mars_rover"):
+        started = time.perf_counter()
+        response = handler(event, None)
+        elapsed_ms = (time.perf_counter() - started) * 1000
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 99, "heading": "E"}'
+    assert "mission accepted request_id=req-warm-1" in caplog.text
+    assert elapsed_ms < 500
+
+
 def test_api_story_003_s1_given_rejected_mission_when_submitted_then_logged(
     caplog,
 ):
