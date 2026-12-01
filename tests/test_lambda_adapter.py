@@ -10,6 +10,35 @@ from mars_rover.rover import Heading, RoverState
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_api_fe_002_1_s1_given_unknown_command_when_submitted_then_400_body():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {
+            "code": "INVALID_MISSION",
+            "message": "unknown command 'X' at index 2",
+        }
+    }
+    assert "x" not in body
+    assert "y" not in body
+    assert "heading" not in body
+
+
 def test_api_be_002_3_s1_given_unknown_command_when_formatted_then_400_body(
     monkeypatch,
 ):
