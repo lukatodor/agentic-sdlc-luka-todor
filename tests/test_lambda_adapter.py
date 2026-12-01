@@ -10,6 +10,42 @@ from mars_rover.rover import Heading, RoverState
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_api_be_002_3_s1_given_unknown_command_when_formatted_then_400_body(
+    monkeypatch,
+):
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        )
+    }
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for an unknown command")
+
+    monkeypatch.setattr("mars_rover.lambda_adapter.execute", _engine_must_not_run)
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    assert response["headers"] == {"Content-Type": "application/json"}
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {
+            "code": "INVALID_MISSION",
+            "message": "unknown command 'X' at index 2",
+        }
+    }
+    assert "x" not in body
+    assert "heading" not in body
+
+
 def test_api_be_002_2_s1_given_missing_commands_when_checked_then_field_named(
     monkeypatch,
 ):
