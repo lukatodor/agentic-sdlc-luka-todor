@@ -175,6 +175,20 @@ def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_api_infra_003_3_s1_given_requirements_when_build_then_pytest_pinned():
+    # GIVEN
+    requirements = REPO_ROOT / "requirements.txt"
+    dockerfile = REPO_ROOT / "Dockerfile"
+
+    # WHEN
+    requirements_text = requirements.read_text()
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert "pytest==8.3.4" in requirements_text
+    assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
+
+
 def test_api_infra_003_2_s1_given_image_when_run_then_logging_tests_pass():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
