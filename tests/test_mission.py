@@ -187,3 +187,20 @@ def test_mission_be_002_1_s1_given_unknown_command_when_validated_then_rejected(
     # THEN
     assert exc_info.value.code == "INVALID_MISSION"
     assert str(exc_info.value) == "unknown command 'X' at index 2"
+
+
+def test_mission_be_002_2_s1_given_unknown_heading_when_validated_then_rejected():
+    # GIVEN
+    payload = {
+        "map": {"width": 5, "height": 4, "obstacles": []},
+        "start": {"x": 1, "y": 1, "heading": "Q"},
+        "commands": "F",
+    }
+
+    # WHEN
+    with pytest.raises(InvalidMissionError) as exc_info:
+        Mission.from_payload(payload)
+
+    # THEN
+    assert exc_info.value.code == "INVALID_MISSION"
+    assert str(exc_info.value) == "unknown heading 'Q'"

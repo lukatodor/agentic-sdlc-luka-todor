@@ -46,12 +46,17 @@ class Mission:
                 raise InvalidMissionError(
                     f"unknown command '{command}' at index {index}"
                 )
+        heading_name = start_data["heading"]
+        try:
+            heading = Heading[heading_name]
+        except KeyError:
+            raise InvalidMissionError(f"unknown heading '{heading_name}'") from None
         return cls(
             grid=GridRules(width=width, height=height, obstacles=obstacles),
             start=RoverState(
                 x=x,
                 y=y,
-                heading=Heading[start_data["heading"]],
+                heading=heading,
             ),
             commands=commands,
         )
