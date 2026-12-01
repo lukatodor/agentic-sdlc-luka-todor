@@ -1,6 +1,9 @@
 import json
 import subprocess
 import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_nav_fe_001_1_s1_given_mission_file_when_cli_runs_then_prints_result_json(
@@ -113,3 +116,16 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.stderr.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
     assert completed.stdout == ""
     assert completed.returncode != 0
+
+
+def test_cli_infra_001_1_s1_given_cli_code_when_built_then_image():
+    # GIVEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+    cli_code = REPO_ROOT / "src" / "mars_rover" / "cli.py"
+
+    # WHEN
+    build_inputs = ("FROM python:3.12-slim", "COPY src/ src/")
+
+    # THEN
+    assert cli_code.exists()
+    assert all(entry in dockerfile_text for entry in build_inputs)
