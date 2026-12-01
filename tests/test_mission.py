@@ -95,3 +95,20 @@ def test_mission_be_001_2_s1_given_negative_obstacle_when_validated_then_outside
     # THEN
     assert exc_info.value.code == "INVALID_MISSION"
     assert str(exc_info.value) == "obstacle (-1, 2) is outside the 5x4 map"
+
+
+def test_mission_be_001_3_s1_given_start_on_obstacle_when_validated_then_rejected():
+    # GIVEN
+    payload = {
+        "map": {"width": 5, "height": 4, "obstacles": [[1, 1]]},
+        "start": {"x": 1, "y": 1, "heading": "N"},
+        "commands": "F",
+    }
+
+    # WHEN
+    with pytest.raises(InvalidMissionError) as exc_info:
+        Mission.from_payload(payload)
+
+    # THEN
+    assert exc_info.value.code == "INVALID_MISSION"
+    assert str(exc_info.value) == "start cell (1, 1) is on an obstacle"

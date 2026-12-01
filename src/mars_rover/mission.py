@@ -38,6 +38,8 @@ class Mission:
                     f"obstacle ({obstacle_x}, {obstacle_y}) is outside the "
                     f"{width}x{height} map"
                 )
+        if (x, y) in obstacles:
+            raise InvalidMissionError(f"start cell ({x}, {y}) is on an obstacle")
         return cls(
             grid=GridRules(width=width, height=height, obstacles=obstacles),
             start=RoverState(
