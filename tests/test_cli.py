@@ -118,6 +118,33 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.returncode != 0
 
 
+def test_cli_be_001_3_s1_given_valid_mission_when_main_runs_then_stdout_only(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFRFF",
+            }
+        )
+    )
+
+    # WHEN
+    from mars_rover.cli import main
+
+    exit_code = main([str(mission_file)])
+
+    # THEN
+    captured = capsys.readouterr()
+    assert captured.out == '{"x": 3, "y": 3, "heading": "E"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
+
+
 def test_cli_be_001_2_s1_given_engine_result_when_formatted_then_contract_json(
     tmp_path,
 ):
