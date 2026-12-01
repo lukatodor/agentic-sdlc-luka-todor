@@ -5,7 +5,7 @@ Domain: **API** (HTTP API / API Gateway and Lambda Adapter)
 ## API-STORY-001: Submit a mission over HTTPS and receive the result
 
 **Priority:** 🔴 Core
-**Architecture:** `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); `architecture/05-building-block-view.md`, sections [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) and [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.1](../../architecture/06-runtime-view.md#61-execute-a-mission-over-https); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); `docs/architecture/05-building-block-view.md`, sections [5.1](../architecture/05-building-block-view.md#51-level-1-containers) and [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/06-runtime-view.md`, section [6.1](../architecture/06-runtime-view.md#61-execute-a-mission-over-https); [ADR-001](../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT to submit a mission over HTTPS
@@ -41,7 +41,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-001.1-S1: Build image with Lambda adapter code
 
@@ -58,7 +58,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-001.2-S1: Run Lambda adapter tests in the container
 
@@ -76,7 +76,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-INFRA-001.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-001.3-S1: Pinned pytest installs during image build
 
@@ -94,7 +94,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-INFRA-001.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-001.4-S1: Pytest discovers Lambda adapter tests and imports mars_rover
 
@@ -114,7 +114,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-BE-001.1: Parse the API request and execute the mission
 
-**Architecture:** `architecture/05-building-block-view.md`, sections [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) and [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.1](../../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, sections [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) and [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/06-runtime-view.md`, section [6.1](../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### API-BE-001.1-S1: Lambda adapter maps the request to a mission and calls the engine
 
@@ -130,7 +130,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-BE-001.2: Format the engine result as an HTTP response
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.1](../../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/06-runtime-view.md`, section [6.1](../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context)
 
 ### API-BE-001.2-S1: Return status 200 with the result JSON body
 
@@ -148,7 +148,7 @@ SO THAT I receive the rover's final cell and heading as a JSON response
 
 ## API-FE-001.1: Display the mission result to the HTTP client
 
-**Architecture:** `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers)
+**Architecture:** `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers)
 
 The HTTP client is the user-facing interface for API stories.
 
@@ -178,7 +178,7 @@ The HTTP client is the user-facing interface for API stories.
 ## API-STORY-002: Return a clear HTTP error for invalid requests
 
 **Priority:** Supporting
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.1](../../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `architecture/08-cross-cutting-concepts.md`, sections [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation), [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling) and [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q3); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/06-runtime-view.md`, section [6.1](../architecture/06-runtime-view.md#61-execute-a-mission-over-https); `docs/architecture/08-cross-cutting-concepts.md`, sections [8.1](../architecture/08-cross-cutting-concepts.md#81-validation), [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling) and [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q3); [ADR-001](../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT an invalid mission request to return HTTP 400 with a structured error
@@ -239,7 +239,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-INFRA-002.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-002.1-S1: Build image with Lambda validation code
 
@@ -256,7 +256,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-INFRA-002.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-002.2-S1: Run invalid request tests in the container
 
@@ -274,7 +274,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-INFRA-002.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-002.3-S1: Pinned pytest installs during image build
 
@@ -292,7 +292,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-INFRA-002.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-002.4-S1: Pytest discovers Lambda error tests and imports mars_rover
 
@@ -312,7 +312,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-BE-002.1: Reject malformed request JSON before calling the engine
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
 
 ### API-BE-002.1-S1: Body `{` produces a validation error and no engine call
 
@@ -329,7 +329,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-BE-002.2: Reject a request payload with a missing required field
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### API-BE-002.2-S1: Absent commands field is reported by name
 
@@ -346,7 +346,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-BE-002.3: Format a mission model rejection as HTTP 400
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling); `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling); `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### API-BE-002.3-S1: Unknown command error becomes the INVALID_MISSION body
 
@@ -364,7 +364,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-BE-002.4: Log the rejection with its reason and request identifier
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `architecture/07-deployment-view.md`, section [7.2](../../architecture/07-deployment-view.md#72-aws-environment)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `docs/architecture/07-deployment-view.md`, section [7.2](../architecture/07-deployment-view.md#72-aws-environment)
 
 ### API-BE-002.4-S1: Rejected mission emits one rejection log record
 
@@ -383,7 +383,7 @@ SO THAT I know why the mission was rejected and receive no partial result
 
 ## API-FE-002.1: Display the error to the HTTP client
 
-**Architecture:** `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Channels and boundaries); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+**Architecture:** `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Channels and boundaries); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling)
 
 The HTTP client is the user-facing interface for API stories.
 
@@ -414,7 +414,7 @@ The HTTP client is the user-facing interface for API stories.
 ## API-STORY-003: Monitor API errors and latency
 
 **Priority:** Supporting
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `architecture/07-deployment-view.md`, section [7.2](../../architecture/07-deployment-view.md#72-aws-environment) (CloudWatch Logs); `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `architecture/06-runtime-view.md`, section [6.4](../../architecture/06-runtime-view.md#64-runtime-characteristics); `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `docs/architecture/07-deployment-view.md`, section [7.2](../architecture/07-deployment-view.md#72-aws-environment) (CloudWatch Logs); `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `docs/architecture/06-runtime-view.md`, section [6.4](../architecture/06-runtime-view.md#64-runtime-characteristics); `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter); [ADR-001](../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
 
 AS A mission operator
 I WANT API rejections, failures and warm response times to be observable
@@ -456,7 +456,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-INFRA-003.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-003.1-S1: Build image with adapter logging code
 
@@ -473,7 +473,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-INFRA-003.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-003.2-S1: Run logging and latency tests in the container
 
@@ -491,7 +491,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-INFRA-003.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-003.3-S1: Pinned pytest installs during image build
 
@@ -509,7 +509,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-INFRA-003.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### API-INFRA-003.4-S1: Pytest discovers logging tests and imports mars_rover
 
@@ -529,7 +529,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-BE-003.1: Log an accepted mission with its request identifier
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (Lambda Adapter)
 
 ### API-BE-003.1-S1: Accepted mission emits one INFO record
 
@@ -546,7 +546,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-BE-003.2: Log an unexpected failure without a stack trace
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling) (Unexpected failure); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling) (Unexpected failure); `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
 
 ### API-BE-003.2-S1: Null request body produces a generic 500 error and one ERROR record
 
@@ -564,7 +564,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-BE-003.3: Keep a warm 100-command mission under the latency budget
 
-**Architecture:** `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `architecture/06-runtime-view.md`, section [6.4](../../architecture/06-runtime-view.md#64-runtime-characteristics); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
+**Architecture:** `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `docs/architecture/06-runtime-view.md`, section [6.4](../architecture/06-runtime-view.md#64-runtime-characteristics); [ADR-001](../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws)
 
 ### API-BE-003.3-S1: Warm handler returns the boundary result within 500 ms
 
@@ -585,7 +585,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-FE-003.1: Show rejection records to the operator
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.2](../../architecture/07-deployment-view.md#72-aws-environment) (CloudWatch Logs); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.2](../architecture/07-deployment-view.md#72-aws-environment) (CloudWatch Logs); `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
 
 ### API-FE-003.1-S1: Operator filters the log group by request identifier
 
@@ -601,7 +601,7 @@ SO THAT I can identify invalid missions and detect latency regressions
 
 ## API-FE-003.2: Show warm response timing to the HTTP client
 
-**Architecture:** `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
+**Architecture:** `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q7); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
 
 ### API-FE-003.2-S1: Client receives the 100-command result within 500 ms
 

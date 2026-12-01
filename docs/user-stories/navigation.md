@@ -5,7 +5,7 @@ Domain: **NAV** (Navigation Engine)
 ## NAV-STORY-001: Execute a command sequence and report the final cell and heading
 
 **Priority:** 🔴 Core
-**Architecture:** `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); `architecture/05-building-block-view.md`, sections [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine), [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks) and [5.4](../../architecture/05-building-block-view.md#54-internal-data-model); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); `docs/architecture/05-building-block-view.md`, sections [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine), [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks) and [5.4](../architecture/05-building-block-view.md#54-internal-data-model); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT to send a map, a start cell with a heading and a command string to the rover
@@ -39,7 +39,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-001.1-S1: Build image with command execution code
 
@@ -56,7 +56,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-001.2-S1: Run command executor tests in the container
 
@@ -74,7 +74,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-INFRA-001.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-001.3-S1: Pinned pytest installs during image build
 
@@ -92,7 +92,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-INFRA-001.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-001.4-S1: Pytest discovers command executor tests and imports mars_rover
 
@@ -112,7 +112,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-BE-001.1: Rotate the rover in place
 
-**Architecture:** `architecture/05-building-block-view.md`, sections [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Rover State) and [5.4](../../architecture/05-building-block-view.md#54-internal-data-model)
+**Architecture:** `docs/architecture/05-building-block-view.md`, sections [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Rover State) and [5.4](../architecture/05-building-block-view.md#54-internal-data-model)
 
 ### NAV-BE-001.1-S1: Turn right from north
 
@@ -138,7 +138,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-BE-001.2: Move the rover forward according to its heading
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Rover State, Grid Rules); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Rover State, Grid Rules); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### NAV-BE-001.2-S1: Move east on a free cell
 
@@ -154,7 +154,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-BE-001.3: Execute the command string left to right
 
-**Architecture:** `architecture/05-building-block-view.md`, sections [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor) and [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
+**Architecture:** `docs/architecture/05-building-block-view.md`, sections [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor) and [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks)
 
 ### NAV-BE-001.3-S1: Engine returns the final state
 
@@ -172,7 +172,7 @@ SO THAT I know in which cell the rover ends and which way it faces
 
 ## NAV-FE-001.1: Show the final position to the operator
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
 
 The CLI is the user-facing interface of this system.
 
@@ -202,7 +202,7 @@ The CLI is the user-facing interface of this system.
 ## NAV-STORY-002: Skip forward moves blocked by obstacles or the map boundary
 
 **Priority:** 🔴 Core
-**Architecture:** `architecture/05-building-block-view.md`, sections [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor, Grid Rules) and [5.4](../../architecture/05-building-block-view.md#54-internal-data-model); `architecture/06-runtime-view.md`, section [6.3](../../architecture/06-runtime-view.md#63-blocked-move-example); `architecture/08-cross-cutting-concepts.md`, section [8.5](../../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q2); [ADR-002](../../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
+**Architecture:** `docs/architecture/05-building-block-view.md`, sections [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor, Grid Rules) and [5.4](../architecture/05-building-block-view.md#54-internal-data-model); `docs/architecture/06-runtime-view.md`, section [6.3](../architecture/06-runtime-view.md#63-blocked-move-example); `docs/architecture/08-cross-cutting-concepts.md`, section [8.5](../architecture/08-cross-cutting-concepts.md#85-statelessness-and-idempotence); `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q2); [ADR-002](../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
 
 AS A mission operator
 I WANT the rover to skip a forward move when an obstacle or the map boundary blocks it
@@ -248,7 +248,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-INFRA-002.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-002.1-S1: Build image with grid rules code
 
@@ -265,7 +265,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-INFRA-002.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-002.2-S1: Run grid rules tests in the container
 
@@ -283,7 +283,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-INFRA-002.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-002.3-S1: Pinned pytest installs during image build
 
@@ -301,7 +301,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-INFRA-002.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### NAV-INFRA-002.4-S1: Pytest discovers grid rules tests and imports mars_rover
 
@@ -321,7 +321,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-BE-002.1: Treat an obstacle cell as impassable
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Grid Rules); [ADR-002](../../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Grid Rules); [ADR-002](../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
 
 ### NAV-BE-002.1-S1: Forward move into an obstacle is a no-op
 
@@ -337,7 +337,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-BE-002.2: Treat a cell outside the map as impassable
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Grid Rules); [ADR-002](../../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Grid Rules); [ADR-002](../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
 
 ### NAV-BE-002.2-S1: Forward move past the north boundary is a no-op
 
@@ -353,7 +353,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-BE-002.3: Continue executing commands after a blocked forward move
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor); `architecture/06-runtime-view.md`, section [6.3](../../architecture/06-runtime-view.md#63-blocked-move-example); [ADR-002](../../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Command Executor); `docs/architecture/06-runtime-view.md`, section [6.3](../architecture/06-runtime-view.md#63-blocked-move-example); [ADR-002](../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior)
 
 ### NAV-BE-002.3-S1: Commands after a blocked move are applied
 
@@ -383,7 +383,7 @@ SO THAT I still get the final cell and heading after the remaining commands
 
 ## NAV-FE-002.1: Show the final position after blocked moves
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Result output)
 
 ### NAV-FE-002.1-S1: Print the result JSON for a mission with blocked moves
 

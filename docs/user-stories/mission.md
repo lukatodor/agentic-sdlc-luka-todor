@@ -5,7 +5,7 @@ Domain: **MISSION** (Mission Model: mission and result contract, validation)
 ## MISSION-STORY-001: Reject missions with a start cell or obstacles outside the map or a start cell on an obstacle
 
 **Priority:** Supporting
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, sections [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) and [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, sections [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) and [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT invalid mission coordinates to be rejected before execution
@@ -41,7 +41,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-001.1-S1: Build image with mission validation code
 
@@ -58,7 +58,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-001.2-S1: Run mission validation tests in the container
 
@@ -76,7 +76,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-INFRA-001.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-001.3-S1: Pinned pytest installs during image build
 
@@ -94,7 +94,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-INFRA-001.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-001.4-S1: Pytest discovers mission tests and imports mars_rover
 
@@ -114,7 +114,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-BE-001.1: Reject a start cell outside the map
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### MISSION-BE-001.1-S1: Start x equals map width is outside the map
 
@@ -130,7 +130,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-BE-001.2: Reject an obstacle outside the map
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### MISSION-BE-001.2-S1: Obstacle with negative coordinate is rejected
 
@@ -146,7 +146,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-BE-001.3: Reject a start cell on an obstacle
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### MISSION-BE-001.3-S1: Start cell coincides with an obstacle
 
@@ -164,7 +164,7 @@ SO THAT I receive a clear error instead of an incorrect rover result
 
 ## MISSION-FE-001.1: Report invalid mission coordinates in the CLI
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling)
 
 The CLI is the user-facing interface for mission validation feedback in local runs.
 
@@ -195,7 +195,7 @@ The CLI is the user-facing interface for mission validation feedback in local ru
 ## MISSION-STORY-002: Reject unknown commands and headings
 
 **Priority:** Supporting
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, sections [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) and [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, sections [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) and [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT missions with unknown commands or headings to be rejected before execution
@@ -231,7 +231,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-INFRA-002.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-002.1-S1: Build image with unknown command and heading validation code
 
@@ -248,7 +248,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-INFRA-002.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-002.2-S1: Run unknown command and heading tests in the container
 
@@ -266,7 +266,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-INFRA-002.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-002.3-S1: Pinned pytest installs during image build
 
@@ -284,7 +284,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-INFRA-002.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### MISSION-INFRA-002.4-S1: Pytest discovers mission tests and imports mars_rover
 
@@ -304,7 +304,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-BE-002.1: Reject an unknown command
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### MISSION-BE-002.1-S1: Command outside F, L, R is rejected at its index
 
@@ -320,7 +320,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-BE-002.2: Reject an unknown heading
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.2](../../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.2](../architecture/05-building-block-view.md#52-level-2-navigation-engine) (Mission Model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### MISSION-BE-002.2-S1: Heading outside N, E, S, W is rejected
 
@@ -338,7 +338,7 @@ SO THAT I receive a clear error instead of a silently incorrect rover result
 
 ## MISSION-FE-002.1: Report an unknown command in the CLI
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling) (Error Handling)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling) (Error Handling)
 
 The CLI is the user-facing interface for mission validation feedback in local runs.
 

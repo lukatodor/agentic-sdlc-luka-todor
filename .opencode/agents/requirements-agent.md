@@ -25,7 +25,7 @@ You read architecture documents and produce testable user stories with full deco
 
 ## Workflow
 
-1. Read the architecture document(s) in `architecture/`
+1. Read the architecture document(s) in `docs/architecture/`
 2. Extract domains (bounded contexts) and components
 3. Generate a prioritized story list with Pareto analysis (20% core = 80% value)
 4. For each story, generate a complete bundle: Original + FE + BE + INFRA
@@ -129,13 +129,13 @@ Every bundle has exactly these four INFRA sub-stories, each with a GIVEN-WHEN-TH
 3. `{DOMAIN}-INFRA-{N}.3` Dependencies install correctly: packages pinned in `requirements.txt` install during the build
 4. `{DOMAIN}-INFRA-{N}.4` Project structure supports pytest discovery: the package in `src/` is importable and tests in `tests/test_*.py` are collected
 
-Reference `architecture/07-deployment-view.md`, section 7.3 and ADR-004.
+Reference `docs/architecture/07-deployment-view.md`, section 7.3 and ADR-004.
 
 ## Architecture Reference Rules
 
-- Read every file in `architecture/` before writing any story
-- Domains come from the building blocks in Chapter 5 (`architecture/05-building-block-view.md`); use the same names
-- Every story and sub-story has an **Architecture:** line with the file path and the section number, e.g. `architecture/05-building-block-view.md`, section 5.2
+- Read every file in `docs/architecture/` before writing any story
+- Domains come from the building blocks in Chapter 5 (`docs/architecture/05-building-block-view.md`); use the same names
+- Every story and sub-story has an **Architecture:** line with the file path and the section number, e.g. `docs/architecture/05-building-block-view.md`, section 5.2
 - Only cite files and sections that exist; check the heading with grep before citing it and never invent section numbers
 - Cite ADRs by ID (e.g. ADR-002) when a story depends on a decision
 - Typical mapping: behavior and contracts → Chapters 3, 5 and 9; deployment → Chapter 7; validation, errors and logging → Chapter 8; quality → Chapter 10

@@ -5,7 +5,7 @@ Domain: **CLI** (CLI Adapter: mission file reader, result printer)
 ## CLI-STORY-001: Run a mission from a JSON file
 
 **Priority:** Supporting
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Mission input, Result output, Channels and boundaries); `architecture/06-runtime-view.md`, section [6.2](../../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); `architecture/08-cross-cutting-concepts.md`, section [8.6](../../architecture/08-cross-cutting-concepts.md#86-testing-concepts); [ADR-001](../../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-002](../../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Mission input, Result output, Channels and boundaries); `docs/architecture/06-runtime-view.md`, section [6.2](../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); `docs/architecture/08-cross-cutting-concepts.md`, section [8.6](../architecture/08-cross-cutting-concepts.md#86-testing-concepts); [ADR-001](../architecture/09-architecture-decisions.md#adr-001-serverless-python-stack-on-aws); [ADR-002](../architecture/09-architecture-decisions.md#adr-002-boundary-and-obstacle-stop-behavior); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT to run a mission from a JSON file
@@ -67,7 +67,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-INFRA-001.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-001.1-S1: Build image with the CLI adapter code
 
@@ -84,7 +84,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-INFRA-001.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-001.2-S1: Run mission file tests in the container
 
@@ -102,7 +102,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-INFRA-001.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-001.3-S1: Pinned pytest installs during image build
 
@@ -120,7 +120,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-INFRA-001.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-001.4-S1: Pytest discovers CLI tests and imports mars_rover
 
@@ -138,12 +138,12 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-INFRA-001.5: docker run demonstrates the kata
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-001.5-S1: Full test run gates the example mission demo
 
 **GIVEN**
-* The example mission `examples/mission.json` contains `{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}` (the canonical mission from `architecture/03-system-scope-and-context.md`, section 3.2)
+* The example mission `examples/mission.json` contains `{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}` (the canonical mission from `docs/architecture/03-system-scope-and-context.md`, section 3.2)
 * The image entrypoint runs the pytest suite first and the example mission only after the suite passes
 
 **WHEN**
@@ -160,7 +160,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-BE-001.1: Read and parse the mission file into a mission value
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter: mission-file reader); `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/06-runtime-view.md`, section [6.2](../../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter: mission-file reader); `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/06-runtime-view.md`, section [6.2](../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### CLI-BE-001.1-S1: Mission file payload becomes domain values
 
@@ -177,7 +177,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-BE-001.2: Format the engine result as the CLI result string
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.3](../../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Result output); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.3](../architecture/05-building-block-view.md#53-interfaces-between-building-blocks); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Result output); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### CLI-BE-001.2-S1: Result cell and heading produce the contract JSON
 
@@ -193,7 +193,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-BE-001.3: Print the result to stdout and return exit code 0
 
-**Architecture:** `architecture/06-runtime-view.md`, section [6.2](../../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**Architecture:** `docs/architecture/06-runtime-view.md`, section [6.2](../architecture/06-runtime-view.md#62-execute-a-mission-from-the-cli); `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
 
 ### CLI-BE-001.3-S1: Successful run writes one stdout line and nothing to stderr
 
@@ -213,7 +213,7 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 
 ## CLI-FE-001.1: Show the final position to the operator
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter: result printer); `architecture/03-system-scope-and-context.md`, section [3.2](../../architecture/03-system-scope-and-context.md#32-technical-context) (Result output); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter: result printer); `docs/architecture/03-system-scope-and-context.md`, section [3.2](../architecture/03-system-scope-and-context.md#32-technical-context) (Result output); `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
 
 The CLI is the user-facing interface for local runs.
 
@@ -257,7 +257,7 @@ The CLI is the user-facing interface for local runs.
 ## CLI-STORY-002: Report invalid mission files with an error message and a non-zero exit code
 
 **Priority:** Supporting
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/08-cross-cutting-concepts.md`, sections [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation), [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling) and [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `architecture/10-quality-requirements.md`, section [10.2](../../architecture/10-quality-requirements.md#102-quality-scenarios) (Q3); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/08-cross-cutting-concepts.md`, sections [8.1](../architecture/08-cross-cutting-concepts.md#81-validation), [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling) and [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring); `docs/architecture/10-quality-requirements.md`, section [10.2](../architecture/10-quality-requirements.md#102-quality-scenarios) (Q3); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 AS A mission operator
 I WANT an invalid mission file to be rejected with a clear message on stderr
@@ -334,7 +334,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-INFRA-002.1: Docker image builds
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-002.1-S1: Build image with CLI validation code
 
@@ -351,7 +351,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-INFRA-002.2: Test suite runs in the container
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-002.2-S1: Run invalid mission file tests in the container
 
@@ -369,7 +369,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-INFRA-002.3: Dependencies install correctly
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-002.3-S1: Pinned pytest installs during image build
 
@@ -387,7 +387,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-INFRA-002.4: Project structure supports pytest discovery
 
-**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+**Architecture:** `docs/architecture/07-deployment-view.md`, section [7.3](../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
 
 ### CLI-INFRA-002.4-S1: Pytest discovers invalid-file tests and imports mars_rover
 
@@ -407,7 +407,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-BE-002.1: Reject malformed JSON before calling the engine
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling)
 
 ### CLI-BE-002.1-S1: File content `{` produces an INVALID_MISSION error
 
@@ -424,7 +424,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-BE-002.2: Reject a payload with a missing required field
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) (Adapter transport validation); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### CLI-BE-002.2-S1: Absent commands field is reported by name
 
@@ -441,7 +441,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-BE-002.3: Map a mission model error to a CLI error message
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.1](../../architecture/08-cross-cutting-concepts.md#81-validation) (Shared mission model); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling); [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.1](../architecture/08-cross-cutting-concepts.md#81-validation) (Shared mission model); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling); [ADR-003](../architecture/09-architecture-decisions.md#adr-003-mission-and-result-json-contract)
 
 ### CLI-BE-002.3-S1: Unknown command error keeps its index
 
@@ -458,7 +458,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-BE-002.4: Reject an unreadable mission file
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling)
 
 ### CLI-BE-002.4-S1: Missing or directory mission path produces one INVALID_MISSION line on stderr
 
@@ -478,7 +478,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-FE-002.1: Show a malformed-file error to the operator
 
-**Architecture:** `architecture/05-building-block-view.md`, section [5.1](../../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling)
+**Architecture:** `docs/architecture/05-building-block-view.md`, section [5.1](../architecture/05-building-block-view.md#51-level-1-containers) (CLI Adapter); `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling)
 
 ### CLI-FE-002.1-S1: Terminal shows the INVALID_MISSION line only on stderr
 
@@ -495,7 +495,7 @@ SO THAT I never mistake a partial or incorrect result for a successful run
 
 ## CLI-FE-002.2: Show an unknown-command error to the operator
 
-**Architecture:** `architecture/08-cross-cutting-concepts.md`, section [8.2](../../architecture/08-cross-cutting-concepts.md#82-error-handling); `architecture/08-cross-cutting-concepts.md`, section [8.3](../../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
+**Architecture:** `docs/architecture/08-cross-cutting-concepts.md`, section [8.2](../architecture/08-cross-cutting-concepts.md#82-error-handling); `docs/architecture/08-cross-cutting-concepts.md`, section [8.3](../architecture/08-cross-cutting-concepts.md#83-logging-and-monitoring)
 
 ### CLI-FE-002.2-S1: Terminal shows the unknown-command message and no result
 
