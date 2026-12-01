@@ -118,6 +118,27 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.returncode != 0
 
 
+def test_cli_fe_001_1_s1_given_canonical_mission_when_run_then_result_only(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}'
+    )
+
+    # WHEN
+    completed = subprocess.run(
+        [sys.executable, "-m", "mars_rover.cli", str(mission_file)],
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN
+    assert completed.stdout == '{"x": 0, "y": 3, "heading": "N"}\n'
+    assert completed.stderr == ""
+    assert completed.returncode == 0
+
+
 def test_cli_be_001_3_s1_given_valid_mission_when_main_runs_then_stdout_only(
     tmp_path, capsys
 ):
