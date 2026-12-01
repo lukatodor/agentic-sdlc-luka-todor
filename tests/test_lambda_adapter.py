@@ -10,6 +10,35 @@ from mars_rover.rover import Heading, RoverState
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_api_be_002_2_s1_given_missing_commands_when_checked_then_field_named(
+    monkeypatch,
+):
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+            }
+        )
+    }
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for a payload missing commands")
+
+    monkeypatch.setattr("mars_rover.lambda_adapter.execute", _engine_must_not_run)
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {"code": "INVALID_MISSION", "message": "missing field 'commands'"}
+    }
+
+
 def test_api_be_002_1_s1_given_brace_body_when_parsed_then_no_engine_call(
     monkeypatch, capsys
 ):

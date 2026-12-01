@@ -1,7 +1,7 @@
 import json
 
 from mars_rover.executor import execute
-from mars_rover.mission import Mission
+from mars_rover.mission import InvalidMissionError, Mission
 
 _JSON_HEADERS = {"Content-Type": "application/json"}
 
@@ -20,6 +20,8 @@ def handler(event: dict, context: object) -> dict:
         mission = mission_from_event(event)
     except json.JSONDecodeError:
         return _error_response(400, "INVALID_MISSION", "malformed JSON in request body")
+    except InvalidMissionError as error:
+        return _error_response(400, error.code, str(error))
     result = execute(mission)
     body = json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
     return {"statusCode": 200, "headers": _JSON_HEADERS, "body": body}
