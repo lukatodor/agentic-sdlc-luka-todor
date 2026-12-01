@@ -175,6 +175,21 @@ def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_api_infra_003_1_s1_given_logging_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    adapter_code = REPO_ROOT / "src" / "mars_rover" / "lambda_adapter.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert adapter_code.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
+
+
 def test_api_infra_002_1_s1_given_validation_code_when_built_then_image():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
