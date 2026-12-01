@@ -372,6 +372,33 @@ def test_cli_infra_002_2_s1_given_image_when_run_then_cli_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_cli_be_002_3_s1_given_unknown_command_when_mapped_then_error_line(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFX"}'
+    )
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for an unknown command")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    from mars_rover.cli import main
+
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == ("INVALID_MISSION: unknown command 'X' at index 2")
+
+
 def test_cli_infra_002_1_s1_given_cli_code_when_built_then_image():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
