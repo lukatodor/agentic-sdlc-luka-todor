@@ -1,9 +1,15 @@
 import json
+import logging
 
 from mars_rover.executor import execute
 from mars_rover.mission import InvalidMissionError, Mission
 
 _JSON_HEADERS = {"Content-Type": "application/json"}
+_LOGGER = logging.getLogger(__name__)
+
+
+def _request_id(event: dict) -> str:
+    return event.get("requestContext", {}).get("awsRequestId", "unknown")
 
 
 def _error_response(status_code: int, code: str, message: str) -> dict:
@@ -23,5 +29,6 @@ def handler(event: dict, context: object) -> dict:
     except InvalidMissionError as error:
         return _error_response(400, error.code, str(error))
     result = execute(mission)
+    _LOGGER.info("mission accepted request_id=%s", _request_id(event))
     body = json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
     return {"statusCode": 200, "headers": _JSON_HEADERS, "body": body}

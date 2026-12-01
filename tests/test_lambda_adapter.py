@@ -175,6 +175,41 @@ def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_api_be_003_1_s1_given_accepted_mission_when_handled_then_info_log(
+    caplog,
+):
+    # GIVEN
+    import logging
+
+    event = {
+        "requestContext": {"awsRequestId": "req-accept-1"},
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[2, 2], [3, 1]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFLFR",
+            }
+        ),
+    }
+
+    # WHEN
+    with caplog.at_level(logging.INFO, logger="mars_rover"):
+        response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
+    accepted = [
+        record
+        for record in caplog.records
+        if record.levelno == logging.INFO
+        and record.message == "mission accepted request_id=req-accept-1"
+    ]
+    assert len(accepted) == 1
+    assert "FFLFR" not in caplog.text
+    assert "obstacles" not in caplog.text
+
+
 def test_api_infra_003_4_s1_given_image_when_discovered_then_imports_resolve():
     # GIVEN
     import importlib.util
