@@ -1,6 +1,7 @@
 import json
 
 from mars_rover.cli import run_mission_file
+from mars_rover.lambda_adapter import handler
 
 
 def test_nav_story_001_s1_given_ffrff_mission_when_executed_then_result_json(tmp_path):
@@ -101,3 +102,23 @@ def test_nav_story_002_s3_given_obstacle_frf_when_executed_then_result_json(tmp_
 
     # THEN
     assert result_json == '{"x": 2, "y": 1, "heading": "E"}'
+
+
+def test_api_story_001_s1_given_canonical_mission_when_posted_then_200_result():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[2, 2], [3, 1]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFLFR",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
