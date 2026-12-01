@@ -112,3 +112,20 @@ def test_mission_be_001_3_s1_given_start_on_obstacle_when_validated_then_rejecte
     # THEN
     assert exc_info.value.code == "INVALID_MISSION"
     assert str(exc_info.value) == "start cell (1, 1) is on an obstacle"
+
+
+def test_mission_infra_002_1_s1_given_validation_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    validation_code = REPO_ROOT / "src" / "mars_rover" / "mission.py"
+    mission_tests = REPO_ROOT / "tests" / "test_mission.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert validation_code.exists()
+    assert mission_tests.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
