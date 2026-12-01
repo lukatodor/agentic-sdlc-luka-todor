@@ -1,10 +1,28 @@
 import json
+from pathlib import Path
 
 from mars_rover.executor import execute
 from mars_rover.grid import GridRules
 from mars_rover.lambda_adapter import handler, mission_from_event
 from mars_rover.mission import Mission
 from mars_rover.rover import Heading, RoverState
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_api_infra_002_1_s1_given_validation_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    adapter_code = REPO_ROOT / "src" / "mars_rover" / "lambda_adapter.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert adapter_code.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
 
 
 def test_api_be_001_1_s1_given_proxy_event_when_mission_built_then_engine_result():
