@@ -303,6 +303,26 @@ def test_cli_story_002_s2_given_missing_commands_when_run_then_rejected(
     assert exit_code != 0
 
 
+def test_cli_story_002_s3_given_unknown_command_when_run_then_rejected(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFX"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.err.strip() == ("INVALID_MISSION: unknown command 'X' at index 2")
+    assert captured.out == ""
+    assert exit_code != 0
+
+
 def test_cli_story_001_s1_given_obstacles_fflfr_when_run_then_canonical_result(
     tmp_path, capsys
 ):
