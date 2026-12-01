@@ -61,3 +61,23 @@ def test_nav_story_002_s1_given_obstacle_ffr_when_executed_then_result_json(tmp_
 
     # THEN
     assert result_json == '{"x": 1, "y": 1, "heading": "E"}'
+
+
+def test_nav_story_002_s2_given_boundary_ffr_when_executed_then_result_json(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 4, "y": 3, "heading": "N"},
+                "commands": "FFR",
+            }
+        )
+    )
+
+    # WHEN
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 4, "y": 3, "heading": "E"}'
