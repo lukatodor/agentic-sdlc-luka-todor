@@ -206,3 +206,33 @@ def test_mission_story_001_s2_given_start_on_obstacle_when_e2e_then_rejected(
     assert captured.err.strip() == (
         "INVALID_MISSION: start cell (1, 1) is on an obstacle"
     )
+
+
+def test_mission_story_002_s1_given_unknown_command_when_e2e_then_rejected(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        )
+    )
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for an invalid mission")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
