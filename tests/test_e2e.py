@@ -266,3 +266,59 @@ def test_mission_story_002_s2_given_unknown_heading_when_e2e_then_rejected(
     assert exit_code != 0
     assert captured.out == ""
     assert captured.err.strip() == "INVALID_MISSION: unknown heading 'Q'"
+
+
+def test_cli_story_001_s1_given_obstacles_fflfr_when_run_then_canonical_result(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 0, "y": 3, "heading": "N"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_story_001_s2_given_free_map_ffrff_when_run_then_result(tmp_path, capsys):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFRFF"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 3, "y": 3, "heading": "E"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_story_001_s3_given_blocked_ffr_when_run_then_result(tmp_path, capsys):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[1,2]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFR"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 1, "y": 1, "heading": "E"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
