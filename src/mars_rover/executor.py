@@ -11,4 +11,6 @@ def execute(mission: Mission) -> RoverState:
                 state = moved
         elif command == "R":
             state = state.turn_right()
+        elif command == "L":
+            state = state.turn_left()
     return state

@@ -33,6 +33,8 @@ class RoverState:
         deltas = {
             Heading.N: (0, 1),
             Heading.E: (1, 0),
+            Heading.S: (0, -1),
+            Heading.W: (-1, 0),
         }
         dx, dy = deltas[self.heading]
         return replace(self, x=self.x + dx, y=self.y + dy)

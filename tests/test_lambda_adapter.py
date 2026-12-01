@@ -1,0 +1,33 @@
+import json
+
+from mars_rover.executor import execute
+from mars_rover.grid import GridRules
+from mars_rover.lambda_adapter import mission_from_event
+from mars_rover.mission import Mission
+from mars_rover.rover import Heading, RoverState
+
+
+def test_api_be_001_1_s1_given_proxy_event_when_mission_built_then_engine_result():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[2, 2], [3, 1]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFLFR",
+            }
+        )
+    }
+    expected = Mission(
+        grid=GridRules(width=5, height=4, obstacles=frozenset({(2, 2), (3, 1)})),
+        start=RoverState(x=1, y=1, heading=Heading.N),
+        commands="FFLFR",
+    )
+
+    # WHEN
+    mission = mission_from_event(event)
+    result = execute(mission)
+
+    # THEN
+    assert mission == expected
+    assert result == RoverState(x=0, y=3, heading=Heading.N)
