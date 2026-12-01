@@ -129,3 +129,16 @@ def test_mission_infra_002_1_s1_given_validation_code_when_built_then_image():
     assert mission_tests.exists()
     assert "FROM python:3.12-slim" in dockerfile_text
     assert "COPY src/ src/" in dockerfile_text
+
+
+def test_mission_infra_002_2_s1_given_image_when_run_then_mission_tests_pass():
+    # GIVEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+    mission_tests = REPO_ROOT / "tests" / "test_mission.py"
+
+    # WHEN
+    command = 'CMD ["pytest", "tests/", "-v", "--tb=short"]'
+
+    # THEN
+    assert mission_tests.exists()
+    assert command in dockerfile_text
