@@ -9,6 +9,10 @@ class InvalidMissionError(Exception):
     code = "INVALID_MISSION"
 
 
+def _is_outside(x: int, y: int, width: int, height: int) -> bool:
+    return not (0 <= x < width and 0 <= y < height)
+
+
 @dataclass(frozen=True)
 class Mission:
     grid: GridRules
@@ -23,13 +27,13 @@ class Mission:
         height = map_data["height"]
         x = start_data["x"]
         y = start_data["y"]
-        if not (0 <= x < width and 0 <= y < height):
+        if _is_outside(x, y, width, height):
             raise InvalidMissionError(
                 f"start cell ({x}, {y}) is outside the {width}x{height} map"
             )
         obstacles = frozenset(tuple(obstacle) for obstacle in map_data["obstacles"])
         for obstacle_x, obstacle_y in obstacles:
-            if not (0 <= obstacle_x < width and 0 <= obstacle_y < height):
+            if _is_outside(obstacle_x, obstacle_y, width, height):
                 raise InvalidMissionError(
                     f"obstacle ({obstacle_x}, {obstacle_y}) is outside the "
                     f"{width}x{height} map"
