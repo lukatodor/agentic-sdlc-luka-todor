@@ -508,3 +508,33 @@ def test_cli_infra_001_5_s1_given_passing_suite_when_run_then_example_mission():
     from mars_rover.cli import run_mission_file
 
     assert run_mission_file(str(example_mission)) == '{"x": 0, "y": 3, "heading": "N"}'
+
+
+def test_cli_be_002_4_s1_given_unreadable_path_when_run_then_invalid_mission_line(
+    tmp_path, capsys
+):
+    # GIVEN
+    missing_path = tmp_path / "does-not-exist.json"
+    directory_path = tmp_path
+
+    # WHEN
+    from mars_rover.cli import main
+
+    exit_code_missing = main([str(missing_path)])
+    captured_missing = capsys.readouterr()
+    exit_code_directory = main([str(directory_path)])
+    captured_directory = capsys.readouterr()
+
+    # THEN
+    assert exit_code_missing != 0
+    assert captured_missing.out == ""
+    assert captured_missing.err.count("\n") == 1
+    assert captured_missing.err.startswith("INVALID_MISSION: cannot read mission file")
+    assert "Traceback" not in captured_missing.err
+    assert exit_code_directory != 0
+    assert captured_directory.out == ""
+    assert captured_directory.err.count("\n") == 1
+    assert captured_directory.err.startswith(
+        "INVALID_MISSION: cannot read mission file"
+    )
+    assert "Traceback" not in captured_directory.err
