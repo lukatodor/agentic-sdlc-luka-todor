@@ -136,6 +136,26 @@ SO THAT I get the final cell and heading locally without an AWS deployment
 * Imports from `mars_rover` resolve without `ModuleNotFoundError`
 * The command exits with code 0
 
+## CLI-INFRA-001.5: docker run demonstrates the kata
+
+**Architecture:** `architecture/07-deployment-view.md`, section [7.3](../../architecture/07-deployment-view.md#73-local-environment); [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-local-docker-as-the-build-and-test-environment-for-the-kata)
+
+### CLI-INFRA-001.5-S1: Full test run gates the example mission demo
+
+**GIVEN**
+* The example mission `examples/mission.json` contains `{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}` (the canonical mission from `architecture/03-system-scope-and-context.md`, section 3.2)
+* The image entrypoint runs the pytest suite first and the example mission only after the suite passes
+
+**WHEN**
+* The operator runs `docker build -t kata-tests . && docker run --rm kata-tests`
+
+**THEN**
+* The container runs the full pytest suite first
+* All tests pass, so the CLI runs `examples/mission.json`
+* stdout ends with `{"x": 0, "y": 3, "heading": "N"}`
+* The exit code is 0
+* If the tests fail, the exit code is non-zero and the example mission is not run
+
 ---
 
 ## CLI-BE-001.1: Read and parse the mission file into a mission value
@@ -227,7 +247,7 @@ The CLI is the user-facing interface for local runs.
 
 ## Implementation Order
 
-1. CLI-INFRA-001.1, CLI-INFRA-001.2, CLI-INFRA-001.3, CLI-INFRA-001.4
+1. CLI-INFRA-001.1, CLI-INFRA-001.2, CLI-INFRA-001.3, CLI-INFRA-001.4, CLI-INFRA-001.5
 2. CLI-BE-001.1, CLI-BE-001.2, CLI-BE-001.3
 3. CLI-FE-001.1
 4. CLI-STORY-001 end to end (S1, S2, S3)

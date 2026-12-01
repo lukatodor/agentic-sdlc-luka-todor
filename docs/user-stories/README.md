@@ -37,6 +37,8 @@ The three core stories carry most of the value:
 
 All other stories add input validation, an alternative channel or operations support on top of the core.
 
+🛠️ Implemented: 9/9 stories
+
 ## Pareto Progress
 
 📊 Pareto Progress: 3/3 core stories (100% of 20% core stories)
