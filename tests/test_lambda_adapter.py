@@ -175,6 +175,31 @@ def test_api_infra_002_2_s1_given_image_when_run_then_adapter_tests_pass():
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
 
 
+def test_api_be_003_3_s1_given_warm_100_commands_when_handled_then_fast_result():
+    # GIVEN
+    import time
+
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 100, "height": 100, "obstacles": []},
+                "start": {"x": 0, "y": 0, "heading": "N"},
+                "commands": "F" * 99 + "R",
+            }
+        )
+    }
+
+    # WHEN
+    started = time.perf_counter()
+    response = handler(event, None)
+    elapsed_ms = (time.perf_counter() - started) * 1000
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 99, "heading": "E"}'
+    assert elapsed_ms < 500
+
+
 def test_api_be_003_2_s1_given_null_body_when_handled_then_500_and_error_log(
     caplog,
 ):
