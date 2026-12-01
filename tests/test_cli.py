@@ -118,6 +118,41 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.returncode != 0
 
 
+def test_cli_be_001_1_s1_given_mission_file_when_read_then_domain_values(
+    monkeypatch, tmp_path
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}'
+    )
+    calls = []
+
+    def spy_execute(mission):
+        calls.append(mission)
+        from mars_rover.rover import Heading, RoverState
+
+        return RoverState(x=0, y=3, heading=Heading.N)
+
+    monkeypatch.setattr("mars_rover.cli.execute", spy_execute)
+
+    # WHEN
+    from mars_rover.cli import run_mission_file
+
+    run_mission_file(str(mission_file))
+
+    # THEN
+    assert len(calls) == 1
+    mission = calls[0]
+    assert mission.grid.width == 5
+    assert mission.grid.height == 4
+    assert mission.grid.obstacles == frozenset({(2, 2), (3, 1)})
+    assert (mission.start.x, mission.start.y) == (1, 1)
+    assert mission.start.heading.value == "N"
+    assert mission.commands == "FFLFR"
+
+
 def test_cli_infra_001_4_s1_given_image_when_pytest_runs_then_imports_resolve():
     # GIVEN
     import importlib.util
