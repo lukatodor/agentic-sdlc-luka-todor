@@ -275,6 +275,21 @@ def test_cli_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
 
 
+def test_cli_infra_002_1_s1_given_cli_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_code = REPO_ROOT / "src" / "mars_rover" / "cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert cli_code.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
+
+
 def test_cli_infra_001_2_s1_given_image_when_container_runs_then_cli_tests():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
