@@ -85,3 +85,31 @@ def test_mission_fe_001_1_s1_given_start_outside_when_cli_runs_then_stderr_error
     )
     assert completed.stdout == ""
     assert completed.returncode != 0
+
+
+def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
+    tmp_path,
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        )
+    )
+
+    # WHEN
+    completed = subprocess.run(
+        [sys.executable, "-m", "mars_rover.cli", str(mission_file)],
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN
+    assert completed.stderr.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
+    assert completed.stdout == ""
+    assert completed.returncode != 0
