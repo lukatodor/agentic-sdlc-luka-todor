@@ -331,6 +331,43 @@ def test_api_story_002_s4_given_missing_field_when_submitted_then_400():
     }
 
 
+def test_api_story_003_s1_given_rejected_mission_when_submitted_then_logged(
+    caplog,
+):
+    # GIVEN
+    import logging
+
+    event = {
+        "requestContext": {"awsRequestId": "req-123"},
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFX",
+            }
+        ),
+    }
+
+    # WHEN
+    with caplog.at_level(logging.INFO, logger="mars_rover"):
+        response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {
+            "code": "INVALID_MISSION",
+            "message": "unknown command 'X' at index 2",
+        }
+    }
+    assert (
+        "mission rejected request_id=req-123 "
+        "reason=unknown command 'X' at index 2" in caplog.text
+    )
+    assert "FFX" not in caplog.text
+
+
 def test_api_story_002_s1_given_unknown_command_when_submitted_then_400():
     # GIVEN
     event = {
