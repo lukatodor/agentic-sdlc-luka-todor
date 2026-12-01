@@ -5,6 +5,10 @@ from mars_rover.grid import GridRules
 from mars_rover.rover import Heading, RoverState
 
 
+class InvalidMissionError(Exception):
+    code = "INVALID_MISSION"
+
+
 @dataclass(frozen=True)
 class Mission:
     grid: GridRules
@@ -15,17 +19,25 @@ class Mission:
     def from_payload(cls, payload: dict) -> Self:
         map_data = payload["map"]
         start_data = payload["start"]
+        width = map_data["width"]
+        height = map_data["height"]
+        x = start_data["x"]
+        y = start_data["y"]
+        if not (0 <= x < width and 0 <= y < height):
+            raise InvalidMissionError(
+                f"start cell ({x}, {y}) is outside the {width}x{height} map"
+            )
         return cls(
             grid=GridRules(
-                width=map_data["width"],
-                height=map_data["height"],
+                width=width,
+                height=height,
                 obstacles=frozenset(
                     tuple(obstacle) for obstacle in map_data["obstacles"]
                 ),
             ),
             start=RoverState(
-                x=start_data["x"],
-                y=start_data["y"],
+                x=x,
+                y=y,
                 heading=Heading[start_data["heading"]],
             ),
             commands=payload["commands"],

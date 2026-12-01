@@ -1,6 +1,10 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
+from mars_rover.mission import InvalidMissionError, Mission
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -57,3 +61,20 @@ def test_mission_infra_001_4_s1_given_image_when_pytest_runs_then_imports_resolv
     assert mission_module is not None
     assert mission_tests.exists()
     assert "PYTHONPATH=/app/src" in dockerfile_text
+
+
+def test_mission_be_001_1_s1_given_start_x_equals_width_when_validated_then_outside():
+    # GIVEN
+    payload = {
+        "map": {"width": 5, "height": 4, "obstacles": []},
+        "start": {"x": 5, "y": 1, "heading": "N"},
+        "commands": "F",
+    }
+
+    # WHEN
+    with pytest.raises(InvalidMissionError) as exc_info:
+        Mission.from_payload(payload)
+
+    # THEN
+    assert exc_info.value.code == "INVALID_MISSION"
+    assert str(exc_info.value) == "start cell (5, 1) is outside the 5x4 map"
