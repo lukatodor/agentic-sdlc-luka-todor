@@ -236,3 +236,33 @@ def test_mission_story_002_s1_given_unknown_command_when_e2e_then_rejected(
     assert exit_code != 0
     assert captured.out == ""
     assert captured.err.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
+
+
+def test_mission_story_002_s2_given_unknown_heading_when_e2e_then_rejected(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "Q"},
+                "commands": "F",
+            }
+        )
+    )
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for an invalid mission")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == "INVALID_MISSION: unknown heading 'Q'"
