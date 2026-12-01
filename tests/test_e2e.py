@@ -291,6 +291,24 @@ def test_api_story_002_s2_given_unknown_heading_when_submitted_then_400():
     }
 
 
+def test_api_story_002_s3_given_malformed_json_when_submitted_then_400():
+    # GIVEN
+    event = {"body": "{"}
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 400
+    body = json.loads(response["body"])
+    assert body == {
+        "error": {
+            "code": "INVALID_MISSION",
+            "message": "malformed JSON in request body",
+        }
+    }
+
+
 def test_api_story_002_s1_given_unknown_command_when_submitted_then_400():
     # GIVEN
     event = {
