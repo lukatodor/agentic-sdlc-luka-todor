@@ -27,14 +27,15 @@ class Mission:
             raise InvalidMissionError(
                 f"start cell ({x}, {y}) is outside the {width}x{height} map"
             )
+        obstacles = frozenset(tuple(obstacle) for obstacle in map_data["obstacles"])
+        for obstacle_x, obstacle_y in obstacles:
+            if not (0 <= obstacle_x < width and 0 <= obstacle_y < height):
+                raise InvalidMissionError(
+                    f"obstacle ({obstacle_x}, {obstacle_y}) is outside the "
+                    f"{width}x{height} map"
+                )
         return cls(
-            grid=GridRules(
-                width=width,
-                height=height,
-                obstacles=frozenset(
-                    tuple(obstacle) for obstacle in map_data["obstacles"]
-                ),
-            ),
+            grid=GridRules(width=width, height=height, obstacles=obstacles),
             start=RoverState(
                 x=x,
                 y=y,
