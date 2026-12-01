@@ -275,6 +275,25 @@ def test_cli_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
 
 
+def test_cli_infra_002_4_s1_given_image_when_discovered_then_imports_resolve():
+    # GIVEN
+    import importlib.util
+
+    mars_rover_spec = importlib.util.find_spec("mars_rover")
+    cli_module = importlib.util.find_spec("mars_rover.cli")
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # WHEN
+    python_path = "PYTHONPATH=/app/src"
+
+    # THEN
+    assert mars_rover_spec is not None
+    assert cli_module is not None
+    assert cli_tests.exists()
+    assert python_path in dockerfile_text
+
+
 def test_cli_infra_002_3_s1_given_requirements_when_build_then_pytest_pinned():
     # GIVEN
     requirements = REPO_ROOT / "requirements.txt"
