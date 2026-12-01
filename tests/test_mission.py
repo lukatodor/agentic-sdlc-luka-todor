@@ -1,3 +1,4 @@
+import importlib.util
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -42,3 +43,17 @@ def test_mission_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned
     # THEN
     assert "pytest==8.3.4" in requirements_text
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
+
+
+def test_mission_infra_001_4_s1_given_image_when_pytest_runs_then_imports_resolve():
+    # GIVEN
+    mission_module = importlib.util.find_spec("mars_rover.mission")
+    mission_tests = REPO_ROOT / "tests" / "test_mission.py"
+
+    # WHEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # THEN
+    assert mission_module is not None
+    assert mission_tests.exists()
+    assert "PYTHONPATH=/app/src" in dockerfile_text
