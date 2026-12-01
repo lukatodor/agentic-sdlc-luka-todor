@@ -28,3 +28,17 @@ def test_mission_infra_001_2_s1_given_image_when_container_runs_then_mission_tes
     # THEN
     assert mission_tests.exists()
     assert 'CMD ["pytest", "tests/", "-v", "--tb=short"]' in dockerfile_text
+
+
+def test_mission_infra_001_3_s1_given_requirements_when_build_then_pytest_pinned():
+    # GIVEN
+    requirements = REPO_ROOT / "requirements.txt"
+    dockerfile = REPO_ROOT / "Dockerfile"
+
+    # WHEN
+    requirements_text = requirements.read_text()
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert "pytest==8.3.4" in requirements_text
+    assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
