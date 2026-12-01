@@ -19,3 +19,20 @@ def test_nav_be_001_3_s1_given_ffrff_when_execute_then_final_state_mission_uncha
     # THEN
     assert result == RoverState(x=3, y=3, heading=Heading.E)
     assert mission == original
+
+
+def test_nav_be_002_3_s1_given_blocked_ffr_when_execute_then_final_state():
+    # GIVEN
+    mission = Mission(
+        grid=GridRules(width=5, height=4, obstacles=frozenset({(1, 2)})),
+        start=RoverState(x=1, y=1, heading=Heading.N),
+        commands="FFR",
+    )
+    original = mission
+
+    # WHEN
+    result = execute(mission)
+
+    # THEN
+    assert result == RoverState(x=1, y=1, heading=Heading.E)
+    assert mission == original
