@@ -40,6 +40,12 @@ class Mission:
                 )
         if (x, y) in obstacles:
             raise InvalidMissionError(f"start cell ({x}, {y}) is on an obstacle")
+        commands = payload["commands"]
+        for index, command in enumerate(commands):
+            if command not in {"F", "L", "R"}:
+                raise InvalidMissionError(
+                    f"unknown command '{command}' at index {index}"
+                )
         return cls(
             grid=GridRules(width=width, height=height, obstacles=obstacles),
             start=RoverState(
@@ -47,5 +53,5 @@ class Mission:
                 y=y,
                 heading=Heading[start_data["heading"]],
             ),
-            commands=payload["commands"],
+            commands=commands,
         )

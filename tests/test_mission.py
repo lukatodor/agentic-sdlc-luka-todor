@@ -170,3 +170,20 @@ def test_mission_infra_002_4_s1_given_image_when_discovered_then_imports_resolve
     assert mission_module is not None
     assert mission_tests.exists()
     assert python_path in dockerfile_text
+
+
+def test_mission_be_002_1_s1_given_unknown_command_when_validated_then_rejected():
+    # GIVEN
+    payload = {
+        "map": {"width": 5, "height": 4, "obstacles": []},
+        "start": {"x": 1, "y": 1, "heading": "N"},
+        "commands": "FFX",
+    }
+
+    # WHEN
+    with pytest.raises(InvalidMissionError) as exc_info:
+        Mission.from_payload(payload)
+
+    # THEN
+    assert exc_info.value.code == "INVALID_MISSION"
+    assert str(exc_info.value) == "unknown command 'X' at index 2"
