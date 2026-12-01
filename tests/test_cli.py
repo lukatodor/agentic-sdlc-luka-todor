@@ -118,6 +118,27 @@ def test_mission_fe_002_1_s1_given_unknown_command_when_cli_then_stderr_error(
     assert completed.returncode != 0
 
 
+def test_cli_be_001_2_s1_given_engine_result_when_formatted_then_contract_json(
+    tmp_path,
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFLFR"}'
+    )
+
+    # WHEN
+    from mars_rover.cli import run_mission_file
+
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 0, "y": 3, "heading": "N"}'
+    assert "obstacle" not in result_json
+    assert "commands" not in result_json
+
+
 def test_cli_be_001_1_s1_given_mission_file_when_read_then_domain_values(
     monkeypatch, tmp_path
 ):
