@@ -1,6 +1,6 @@
 import json
 
-from mars_rover.cli import run_mission_file
+from mars_rover.cli import main, run_mission_file
 from mars_rover.lambda_adapter import handler
 
 
@@ -142,3 +142,35 @@ def test_api_story_001_s2_given_free_map_when_posted_then_200_result():
     # THEN
     assert response["statusCode"] == 200
     assert response["body"] == '{"x": 3, "y": 3, "heading": "E"}'
+
+
+def test_mission_story_001_s1_given_start_outside_when_e2e_then_rejected(
+    tmp_path, monkeypatch, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 5, "y": 1, "heading": "N"},
+                "commands": "F",
+            }
+        )
+    )
+
+    def _engine_must_not_run(*args, **kwargs):
+        raise AssertionError("engine executed for an invalid mission")
+
+    monkeypatch.setattr("mars_rover.cli.execute", _engine_must_not_run)
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert exit_code != 0
+    assert captured.out == ""
+    assert captured.err.strip() == (
+        "INVALID_MISSION: start cell (5, 1) is outside the 5x4 map"
+    )
