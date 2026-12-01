@@ -419,6 +419,31 @@ def test_cli_fe_002_1_s1_given_malformed_file_when_run_then_stderr_only(tmp_path
     assert completed.returncode != 0
 
 
+def test_cli_fe_002_2_s1_given_unknown_command_when_run_then_stderr_and_no_result(
+    tmp_path,
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFX"}'
+    )
+
+    # WHEN
+    completed = subprocess.run(
+        [sys.executable, "-m", "mars_rover.cli", str(mission_file)],
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN
+    assert completed.stderr.strip() == (
+        "INVALID_MISSION: unknown command 'X' at index 2"
+    )
+    assert completed.stdout == ""
+    assert completed.returncode != 0
+
+
 def test_cli_infra_002_1_s1_given_cli_code_when_built_then_image():
     # GIVEN
     dockerfile = REPO_ROOT / "Dockerfile"
