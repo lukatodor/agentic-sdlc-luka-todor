@@ -678,3 +678,23 @@ def test_cli_story_003_s4_given_invalid_when_run_with_show_then_no_map(
     assert captured.out == ""
     assert captured.err.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
     assert exit_code != 0
+
+
+def test_cli_story_003_s5_given_maze_when_run_without_show_then_json_only(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":0,"y":0,"heading":"E"},"commands":"FFFLFF"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 3, "y": 0, "heading": "N"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
