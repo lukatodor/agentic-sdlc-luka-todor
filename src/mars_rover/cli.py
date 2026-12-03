@@ -37,30 +37,28 @@ def render_map(
     return "\n".join(rows)
 
 
-def run_mission_file(path: str) -> str:
+def _load_mission(path: str) -> Mission:
     try:
         payload = json.loads(Path(path).read_text())
     except OSError:
         raise InvalidMissionError(f"cannot read mission file: {path}") from None
     except json.JSONDecodeError:
         raise InvalidMissionError("malformed JSON in mission file") from None
-    result = execute(Mission.from_payload(payload))
+    return Mission.from_payload(payload)
+
+
+def _format_result(result: RoverState) -> str:
     return json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
 
 
+def run_mission_file(path: str) -> str:
+    return _format_result(execute(_load_mission(path)))
+
+
 def run_mission_file_with_map(path: str) -> str:
-    try:
-        payload = json.loads(Path(path).read_text())
-    except OSError:
-        raise InvalidMissionError(f"cannot read mission file: {path}") from None
-    except json.JSONDecodeError:
-        raise InvalidMissionError("malformed JSON in mission file") from None
-    mission = Mission.from_payload(payload)
+    mission = _load_mission(path)
     result, visited = execute_with_visited(mission)
-    result_json = json.dumps(
-        {"x": result.x, "y": result.y, "heading": result.heading.value}
-    )
-    return f"{render_map(mission, result, visited)}\n\n{result_json}"
+    return f"{render_map(mission, result, visited)}\n\n{_format_result(result)}"
 
 
 def main(argv: list[str] | None = None) -> int:
