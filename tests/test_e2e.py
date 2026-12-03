@@ -1,6 +1,7 @@
 import json
 
 from mars_rover.cli import run_mission_file
+from mars_rover.lambda_adapter import handler
 
 
 def test_nav_story_001_s1_given_ffrff_mission_when_executed_then_result_json(tmp_path):
@@ -41,3 +42,103 @@ def test_nav_story_001_s2_given_rrr_mission_when_executed_then_result_json(tmp_p
 
     # THEN
     assert result_json == '{"x": 2, "y": 1, "heading": "W"}'
+
+
+def test_nav_story_002_s1_given_obstacle_ffr_when_executed_then_result_json(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[1, 2]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFR",
+            }
+        )
+    )
+
+    # WHEN
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 1, "y": 1, "heading": "E"}'
+
+
+def test_nav_story_002_s2_given_boundary_ffr_when_executed_then_result_json(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 4, "y": 3, "heading": "N"},
+                "commands": "FFR",
+            }
+        )
+    )
+
+    # WHEN
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 4, "y": 3, "heading": "E"}'
+
+
+def test_nav_story_002_s3_given_obstacle_frf_when_executed_then_result_json(tmp_path):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[1, 2]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FRF",
+            }
+        )
+    )
+
+    # WHEN
+    result_json = run_mission_file(str(mission_file))
+
+    # THEN
+    assert result_json == '{"x": 2, "y": 1, "heading": "E"}'
+
+
+def test_api_story_001_s1_given_canonical_mission_when_posted_then_200_result():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": [[2, 2], [3, 1]]},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFLFR",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 0, "y": 3, "heading": "N"}'
+
+
+def test_api_story_001_s2_given_free_map_when_posted_then_200_result():
+    # GIVEN
+    event = {
+        "body": json.dumps(
+            {
+                "map": {"width": 5, "height": 4, "obstacles": []},
+                "start": {"x": 1, "y": 1, "heading": "N"},
+                "commands": "FFRFF",
+            }
+        )
+    }
+
+    # WHEN
+    response = handler(event, None)
+
+    # THEN
+    assert response["statusCode"] == 200
+    assert response["body"] == '{"x": 3, "y": 3, "heading": "E"}'
