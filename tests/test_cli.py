@@ -668,3 +668,19 @@ def test_cli_fe_003_1_s3_given_square_when_show_then_closed_trajectory(capsys):
     )
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_fe_003_2_s1_given_no_show_flag_when_run_then_json_only(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "maze.json"
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 3, "y": 0, "heading": "N"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
