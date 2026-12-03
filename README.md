@@ -43,13 +43,12 @@ heading. Invalid missions are rejected with an `INVALID_MISSION` error.
 ## Tech Stack and Architecture
 
 - **Python 3.12**, pure navigation engine with no I/O
-- **CLI adapter** reads a mission JSON file and prints the result
+- **CLI adapter** reads a mission JSON file and prints the result, optionally with an ASCII map (ADR-005)
 - **Lambda adapter** maps an API Gateway proxy event to the engine (`200`, `400`, `500`)
 - **Docker** as the build and test environment (ADR-004)
 - **pytest**, pre-commit hooks (black, isort, ruff, bandit, detect-secrets, PlantUML, Docker tests)
 - **GitHub Actions** for CI and for the documentation site
 - **Sphinx** documentation published to GitHub Pages
-
 The engine follows ports and adapters: Rover State, Grid Rules, Command Executor and the
 Mission Model contain all domain logic, and the CLI and Lambda adapters are thin layers
 around it. See the [architecture documentation](docs/architecture/) (arc42, C4 diagrams,
@@ -72,6 +71,45 @@ docker run --rm -v "$(pwd)/my-mission.json":/data/mission.json \
   kata-tests python -m mars_rover.cli /data/mission.json
 ```
 
+## Map View and Examples
+
+Add `--show` to print an ASCII map before the JSON result:
+
+```bash
+docker run --rm kata-tests python -m mars_rover.cli examples/maze.json --show
+```
+
+```
+. . . . .
+. . # . .
+. . . # .
+S * * ^ .
+
+{"x": 3, "y": 0, "heading": "N"}
+```
+
+Legend: `.` empty, `#` obstacle, `S` start, `*` visited, `^ > v <` final position and
+heading. Without `--show` the output is only the JSON line, exactly as before.
+
+| Example | Result |
+|---------|--------|
+| `mission.json` | `{"x": 0, "y": 3, "heading": "N"}` |
+| `maze.json` | `{"x": 3, "y": 0, "heading": "N"}` |
+| `blocked.json` | `{"x": 2, "y": 1, "heading": "E"}` (obstacle blocks the move) |
+| `boundary.json` | `{"x": 4, "y": 3, "heading": "E"}` (map edge blocks the move) |
+| `corner.json` | `{"x": 4, "y": 0, "heading": "E"}` |
+| `square.json` | `{"x": 1, "y": 1, "heading": "N"}` (closed loop) |
+| `invalid-heading.json` | `INVALID_MISSION: unknown heading 'Q'` |
+| `missing-field.json` | `INVALID_MISSION: missing field 'commands'` |
+| `malformed.json` | `INVALID_MISSION: malformed JSON in mission file` |
+| `start-on-obstacle.json` | `INVALID_MISSION: start cell (1, 1) is on an obstacle` |
+
+Run them all:
+
+```bash
+for f in examples/*.json; do echo "== $f"; docker run --rm kata-tests python -m mars_rover.cli "$f" --show; done
+```
+
 ## Tests
 
 ```bash
@@ -92,7 +130,7 @@ and scenario, so the RED → GREEN → REFACTOR history is visible in `git log` 
 .
 ├── src/mars_rover/          # engine and adapters
 ├── tests/                   # pytest suite, one file per building block
-├── examples/mission.json    # example mission used by docker run
+├── examples/                # successful and failing demo missions
 ├── docs/
 │   ├── architecture/        # arc42 chapters, C4 and sequence diagrams
 │   ├── user-stories/        # story inventory and bundles
@@ -123,7 +161,6 @@ and scenario, so the RED → GREEN → REFACTOR history is visible in `git log` 
 - [x] Module 4: CI/CD — deployment pipeline agent
 - [x] Module 5: TDD/BDD — multi-agent test system
 - [x] Module 6: Final Project — individual kata using all agents
-
 ## Author
 
 **Luka Todor** — [@lukatodor](https://github.com/lukatodor)
