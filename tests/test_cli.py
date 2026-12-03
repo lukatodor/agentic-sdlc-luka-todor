@@ -645,3 +645,26 @@ def test_cli_fe_003_1_s2_given_blocked_when_show_then_blocked_map(capsys):
     )
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_fe_003_1_s3_given_square_when_show_then_closed_trajectory(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "square.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". * * * .\n"
+        ". * . * .\n"
+        ". ^ * * .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 1, "y": 1, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
