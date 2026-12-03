@@ -684,3 +684,26 @@ def test_cli_fe_003_2_s1_given_no_show_flag_when_run_then_json_only(capsys):
     assert captured.out == '{"x": 3, "y": 0, "heading": "N"}\n'
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_fe_003_3_s1_given_invalid_command_when_show_then_error_only(
+    capsys, tmp_path
+):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = tmp_path / "invalid.json"
+    mission_file.write_text(
+        '{"map": {"width": 5, "height": 4, "obstacles": []}, '
+        '"start": {"x": 1, "y": 1, "heading": "N"}, '
+        '"commands": "FFX"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == ""
+    assert captured.err == "INVALID_MISSION: unknown command 'X' at index 2\n"
+    assert exit_code == 1
