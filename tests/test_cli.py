@@ -581,3 +581,21 @@ def test_cli_infra_003_3_s1_given_requirements_when_built_then_pytest_pinned():
     # THEN
     assert "pytest==8.3.4" in requirements_text
     assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
+
+
+def test_cli_infra_003_4_s1_given_image_when_discovered_then_imports_resolve():
+    # GIVEN
+    import importlib.util
+
+    mars_rover_spec = importlib.util.find_spec("mars_rover")
+    cli_module = importlib.util.find_spec("mars_rover.cli")
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # THEN
+    assert mars_rover_spec is not None
+    assert cli_module is not None
+    assert cli_tests.exists()
+    assert "PYTHONPATH=/app/src" in dockerfile_text
