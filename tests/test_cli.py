@@ -622,3 +622,26 @@ def test_cli_fe_003_1_s1_given_maze_when_show_then_map_and_result(capsys):
     )
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_fe_003_1_s2_given_blocked_when_show_then_blocked_map(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "blocked.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". # . . .\n"
+        ". S > . .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 2, "y": 1, "heading": "E"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
