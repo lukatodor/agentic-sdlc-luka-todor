@@ -124,7 +124,7 @@ Apply the same `paths` list to both `push` and `pull_request`. Include every fil
 - `requirements.txt`, `pyproject.toml` (dependencies and tool configuration)
 - `.github/workflows/ci.yml` (the pipeline itself)
 
-Do not include documentation such as `README.md`, `docs/**` or `architecture/**`: a documentation-only change must not trigger a build.
+Do not include documentation such as `README.md`, `docs/**` or `docs/architecture/**`: a documentation-only change must not trigger a build.
 
 ## Docker Build Verification Step
 

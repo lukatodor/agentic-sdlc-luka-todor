@@ -39,7 +39,7 @@ For EVERY scenario, follow this exact sequence:
 - Test names are sentences: `test_<scenario_id>_given_<context>_when_<action>_then_<outcome>`
 - `<scenario_id>` is the Scenario ID in lowercase with `-` and `.` replaced by `_`:
   `NAV-BE-001.1-S1` → `test_nav_be_001_1_s1_given_rover_facing_north_when_turn_right_then_faces_east`
-- One test file per building block from `architecture/05-building-block-view.md`, with the matching module in `src/mars_rover/`:
+- One test file per building block from `docs/architecture/05-building-block-view.md`, with the matching module in `src/mars_rover/`:
 
 | Building block | Test file | Source module |
 |---|---|---|

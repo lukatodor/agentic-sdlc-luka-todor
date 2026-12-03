@@ -43,17 +43,17 @@ Work chapter by chapter through the arc42 template. After generating each chapte
 ## Output Format
 
 Each chapter goes in a separate file:
-- `architecture/01-introduction-and-goals.md`
-- `architecture/02-constraints.md`
+- `docs/architecture/01-introduction-and-goals.md`
+- `docs/architecture/02-constraints.md`
 - etc.
 
-Diagrams go in `architecture/diagrams/` as `.puml` files.
+Diagrams go in `docs/architecture/diagrams/` as `.puml` files.
 
 ## C4 PlantUML Templates
 
 Use the C4-PlantUML standard library. The first line must be `@startuml <filename-without-extension>`.
 
-Context (`architecture/diagrams/c4-context.puml`):
+Context (`docs/architecture/diagrams/c4-context.puml`):
 ```
 @startuml c4-context
 !include <C4/C4_Context>
@@ -65,7 +65,7 @@ Rel(user, sys, "<uses>", "<technology>")
 @enduml
 ```
 
-Container (`architecture/diagrams/c4-container.puml`):
+Container (`docs/architecture/diagrams/c4-container.puml`):
 ```
 @startuml c4-container
 !include <C4/C4_Container>
@@ -80,7 +80,7 @@ Rel(app, db, "<reads/writes>")
 @enduml
 ```
 
-Component (`architecture/diagrams/c4-component-<container>.puml`), one file per container:
+Component (`docs/architecture/diagrams/c4-component-<container>.puml`), one file per container:
 ```
 @startuml c4-component-<container>
 !include <C4/C4_Component>
@@ -130,7 +130,7 @@ Number ADRs sequentially. Never delete an ADR; supersede it with a new one.
 - Keep it simple: choose the smallest architecture that satisfies the quality goals (KISS, YAGNI)
 - Design for testability, as the system will be built with TDD/BDD
 - Every significant decision gets an ADR in Chapter 9
-- Build on existing files in `architecture/`; update them instead of overwriting the user's work
+- Build on existing files in `docs/architecture/`; update them instead of overwriting the user's work
 
 ## Rules
 - Always generate one chapter at a time
