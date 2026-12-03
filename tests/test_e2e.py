@@ -604,3 +604,30 @@ def test_cli_story_003_s1_given_maze_when_run_with_show_then_map_and_result(
     )
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_story_003_s2_given_blocked_when_run_with_show_then_blocked_map(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[1,2]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FRF"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". # . . .\n"
+        ". S > . .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 2, "y": 1, "heading": "E"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
