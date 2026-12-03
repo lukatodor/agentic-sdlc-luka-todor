@@ -631,3 +631,30 @@ def test_cli_story_003_s2_given_blocked_when_run_with_show_then_blocked_map(
     )
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_story_003_s3_given_square_when_run_with_show_then_closed_trajectory(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFRFFRFFRFFR"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". * * * .\n"
+        ". * . * .\n"
+        ". ^ * * .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 1, "y": 1, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
