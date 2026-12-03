@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-from mars_rover.executor import execute
+from mars_rover.executor import execute, execute_with_visited
 from mars_rover.mission import InvalidMissionError, Mission
 from mars_rover.rover import RoverState
 
@@ -48,14 +48,35 @@ def run_mission_file(path: str) -> str:
     return json.dumps({"x": result.x, "y": result.y, "heading": result.heading.value})
 
 
+def run_mission_file_with_map(path: str) -> str:
+    try:
+        payload = json.loads(Path(path).read_text())
+    except OSError:
+        raise InvalidMissionError(f"cannot read mission file: {path}") from None
+    except json.JSONDecodeError:
+        raise InvalidMissionError("malformed JSON in mission file") from None
+    mission = Mission.from_payload(payload)
+    result, visited = execute_with_visited(mission)
+    result_json = json.dumps(
+        {"x": result.x, "y": result.y, "heading": result.heading.value}
+    )
+    return f"{render_map(mission, result, visited)}\n\n{result_json}"
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    show_map = "--show" in args
+    if show_map:
+        args = [arg for arg in args if arg != "--show"]
     try:
-        result = run_mission_file(args[0])
+        if show_map:
+            output = run_mission_file_with_map(args[0])
+        else:
+            output = run_mission_file(args[0])
     except InvalidMissionError as error:
         print(f"{error.code}: {error}", file=sys.stderr)
         return 1
-    print(result)
+    print(output)
     return 0
 
 

@@ -599,3 +599,26 @@ def test_cli_infra_003_4_s1_given_image_when_discovered_then_imports_resolve():
     assert cli_module is not None
     assert cli_tests.exists()
     assert "PYTHONPATH=/app/src" in dockerfile_text
+
+
+def test_cli_fe_003_1_s1_given_maze_when_show_then_map_and_result(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "maze.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". . # . .\n"
+        ". . . # .\n"
+        "S * * ^ .\n"
+        "\n"
+        '{"x": 3, "y": 0, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
