@@ -26,6 +26,7 @@ INFRA stories target the local Docker environment described in [ADR-004](../arch
 | 7 | API-STORY-002 | Return a clear HTTP error for invalid requests | API | Supporting | ✅ | [api.md](api.md) |
 | 8 | CLI-STORY-002 | Report invalid mission files with an error message and a non-zero exit code | CLI | Supporting | ✅ | [cli.md](cli.md) |
 | 9 | API-STORY-003 | Monitor API errors and latency | API | Supporting | ✅ | [api.md](api.md) |
+| 10 | CLI-STORY-003 | Show the mission on a map | CLI | Supporting | ⬜ todo (bundle written) | [cli.md](cli.md) |
 
 ## Pareto Analysis
 
@@ -37,7 +38,7 @@ The three core stories carry most of the value:
 
 All other stories add input validation, an alternative channel or operations support on top of the core.
 
-🛠️ Implemented: 9/9 stories
+🛠️ Implemented: 9/10 stories (CLI-STORY-003 bundle written, not implemented)
 
 ## Pareto Progress
 

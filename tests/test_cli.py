@@ -538,3 +538,172 @@ def test_cli_be_002_4_s1_given_unreadable_path_when_run_then_invalid_mission_lin
         "INVALID_MISSION: cannot read mission file"
     )
     assert "Traceback" not in captured_directory.err
+
+
+def test_cli_infra_003_1_s1_given_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_code = REPO_ROOT / "src" / "mars_rover" / "cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert cli_code.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
+
+
+def test_cli_infra_003_2_s1_given_image_when_run_then_cli_tests():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert cli_tests.exists()
+    assert "pytest tests/ -v --tb=short" in dockerfile_text
+    assert "CMD" in dockerfile_text
+
+
+def test_cli_infra_003_3_s1_given_requirements_when_built_then_pytest_pinned():
+    # GIVEN
+    requirements = REPO_ROOT / "requirements.txt"
+    dockerfile = REPO_ROOT / "Dockerfile"
+
+    # WHEN
+    requirements_text = requirements.read_text()
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert "pytest==8.3.4" in requirements_text
+    assert "RUN pip install --no-cache-dir -r requirements.txt" in dockerfile_text
+
+
+def test_cli_infra_003_4_s1_given_image_when_discovered_then_imports_resolve():
+    # GIVEN
+    import importlib.util
+
+    mars_rover_spec = importlib.util.find_spec("mars_rover")
+    cli_module = importlib.util.find_spec("mars_rover.cli")
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = (REPO_ROOT / "Dockerfile").read_text()
+
+    # THEN
+    assert mars_rover_spec is not None
+    assert cli_module is not None
+    assert cli_tests.exists()
+    assert "PYTHONPATH=/app/src" in dockerfile_text
+
+
+def test_cli_fe_003_1_s1_given_maze_when_show_then_map_and_result(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "maze.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". . # . .\n"
+        ". . . # .\n"
+        "S * * ^ .\n"
+        "\n"
+        '{"x": 3, "y": 0, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_fe_003_1_s2_given_blocked_when_show_then_blocked_map(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "blocked.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". # . . .\n"
+        ". S > . .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 2, "y": 1, "heading": "E"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_fe_003_1_s3_given_square_when_show_then_closed_trajectory(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "square.json"
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". * * * .\n"
+        ". * . * .\n"
+        ". ^ * * .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 1, "y": 1, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_fe_003_2_s1_given_no_show_flag_when_run_then_json_only(capsys):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = REPO_ROOT / "examples" / "maze.json"
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 3, "y": 0, "heading": "N"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_fe_003_3_s1_given_invalid_command_when_show_then_error_only(
+    capsys, tmp_path
+):
+    # GIVEN
+    from mars_rover.cli import main
+
+    mission_file = tmp_path / "invalid.json"
+    mission_file.write_text(
+        '{"map": {"width": 5, "height": 4, "obstacles": []}, '
+        '"start": {"x": 1, "y": 1, "heading": "N"}, '
+        '"commands": "FFX"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == ""
+    assert captured.err == "INVALID_MISSION: unknown command 'X' at index 2\n"
+    assert exit_code == 1

@@ -9,6 +9,7 @@ repos:
         exclude: '\.svg$'
       - id: check-yaml
       - id: check-json
+        exclude: '^examples/malformed\.json$'
       - id: check-toml
       - id: check-added-large-files
       - id: check-merge-conflict

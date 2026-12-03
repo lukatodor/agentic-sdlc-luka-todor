@@ -577,3 +577,124 @@ def test_cli_story_001_s3_given_blocked_ffr_when_run_then_result(tmp_path, capsy
     assert captured.out == '{"x": 1, "y": 1, "heading": "E"}\n'
     assert captured.err == ""
     assert exit_code == 0
+
+
+def test_cli_story_003_s1_given_maze_when_run_with_show_then_map_and_result(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":0,"y":0,"heading":"E"},"commands":"FFFLFF"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". . # . .\n"
+        ". . . # .\n"
+        "S * * ^ .\n"
+        "\n"
+        '{"x": 3, "y": 0, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_story_003_s2_given_blocked_when_run_with_show_then_blocked_map(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[1,2]]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FRF"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". . . . .\n"
+        ". # . . .\n"
+        ". S > . .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 2, "y": 1, "heading": "E"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_story_003_s3_given_square_when_run_with_show_then_closed_trajectory(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFRFFRFFRFFR"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == (
+        ". * * * .\n"
+        ". * . * .\n"
+        ". ^ * * .\n"
+        ". . . . .\n"
+        "\n"
+        '{"x": 1, "y": 1, "heading": "N"}\n'
+    )
+    assert captured.err == ""
+    assert exit_code == 0
+
+
+def test_cli_story_003_s4_given_invalid_when_run_with_show_then_no_map(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[]},'
+        '"start":{"x":1,"y":1,"heading":"N"},"commands":"FFX"}'
+    )
+
+    # WHEN
+    exit_code = main(["--show", str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == ""
+    assert captured.err.strip() == "INVALID_MISSION: unknown command 'X' at index 2"
+    assert exit_code != 0
+
+
+def test_cli_story_003_s5_given_maze_when_run_without_show_then_json_only(
+    tmp_path, capsys
+):
+    # GIVEN
+    mission_file = tmp_path / "mission.json"
+    mission_file.write_text(
+        '{"map":{"width":5,"height":4,"obstacles":[[2,2],[3,1]]},'
+        '"start":{"x":0,"y":0,"heading":"E"},"commands":"FFFLFF"}'
+    )
+
+    # WHEN
+    exit_code = main([str(mission_file)])
+    captured = capsys.readouterr()
+
+    # THEN
+    assert captured.out == '{"x": 3, "y": 0, "heading": "N"}\n'
+    assert captured.err == ""
+    assert exit_code == 0
