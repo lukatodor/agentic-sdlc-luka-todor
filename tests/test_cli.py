@@ -553,3 +553,17 @@ def test_cli_infra_003_1_s1_given_code_when_built_then_image():
     assert cli_code.exists()
     assert "FROM python:3.12-slim" in dockerfile_text
     assert "COPY src/ src/" in dockerfile_text
+
+
+def test_cli_infra_003_2_s1_given_image_when_run_then_cli_tests():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_tests = REPO_ROOT / "tests" / "test_cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert cli_tests.exists()
+    assert "pytest tests/ -v --tb=short" in dockerfile_text
+    assert "CMD" in dockerfile_text
