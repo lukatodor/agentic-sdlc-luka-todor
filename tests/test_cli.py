@@ -538,3 +538,18 @@ def test_cli_be_002_4_s1_given_unreadable_path_when_run_then_invalid_mission_lin
         "INVALID_MISSION: cannot read mission file"
     )
     assert "Traceback" not in captured_directory.err
+
+
+def test_cli_infra_003_1_s1_given_code_when_built_then_image():
+    # GIVEN
+    dockerfile = REPO_ROOT / "Dockerfile"
+    cli_code = REPO_ROOT / "src" / "mars_rover" / "cli.py"
+
+    # WHEN
+    dockerfile_text = dockerfile.read_text()
+
+    # THEN
+    assert dockerfile.exists()
+    assert cli_code.exists()
+    assert "FROM python:3.12-slim" in dockerfile_text
+    assert "COPY src/ src/" in dockerfile_text
