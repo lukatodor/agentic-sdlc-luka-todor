@@ -2,7 +2,9 @@
 
 This chapter records the decisions that shape the system. ADR-001 fixes the
 serverless Python stack, ADR-002 the obstacle and boundary behavior, and
-ADR-003 the mission and result contract shared by both adapters. All three are
+ADR-003 the mission and result contract shared by both adapters. ADR-004 sets
+local Docker as the build and test environment, and ADR-005 adds an optional
+CLI map rendering that leaves the result contract unchanged. All five are
 accepted and none is superseded.
 
 ## ADR-001: Serverless Python Stack on AWS
@@ -128,3 +130,48 @@ The AWS stack from ADR-001 is planned for the final project.
 **Consequences:**
 - INFRA stories describe Docker build, test execution, dependencies and test discovery
 - ADR-001 remains the target deployment and is revisited in the final project
+
+## ADR-005: Optional CLI Map Rendering
+
+**Status:** Accepted
+
+**Context:**
+The CLI prints only the result JSON (ADR-003). When a mission visits many cells
+or is repeatedly blocked by obstacles, an operator debugging a mission file
+cannot see the path the rover took. The kata has no requirement for a graphical
+view, and the result contract must stay stable for the API and for existing CLI
+users, so the map must be optional and must not change the JSON result.
+
+**Decision:**
+- The CLI gains an optional `--show` flag. With `--show` it prints an ASCII map
+  of the mission before the result JSON; without `--show` it prints exactly what
+  it printed before (ADR-003 unchanged).
+- The engine may expose the ordered visited cells internally (the start cell
+  followed by each cell entered by a successful `F`) so the CLI adapter can
+  render the trajectory. A blocked `F` adds no visited cell and does not end the
+  mission (ADR-002).
+- With `--show`, stdout is the rendered map, then one empty line, then the
+  ADR-003 result JSON on its own final line. Rendering rules:
+  - rows are printed from the highest `y` (`height - 1`) down to `y = 0`;
+  - cells on a row are separated by one space;
+  - `.` is an empty cell, `#` an obstacle, `S` the start cell, `*` a visited
+    cell;
+  - the final cell shows the heading arrow `^` for `N`, `>` for `E`, `v` for
+    `S` or `<` for `W`, and that arrow wins over every other symbol.
+- The JSON result line after the map is exactly the ADR-003 result payload.
+- For an invalid mission, `--show` prints only the `INVALID_MISSION` line on
+  stderr and no map (Chapter 8).
+
+**Rationale:**
+- Keeps the machine-readable stdout pipeable: the JSON result stays on its own
+  final line and the default output is byte-for-byte unchanged.
+- Shows the executed trajectory without adding a trace to the API response or to
+  the result contract.
+- A text map needs no new dependency and works in any terminal.
+
+**Consequences:**
+- The engine exposes a variant that also returns the visited cells; the plain
+  `execute(mission)` result is unchanged (ADR-003).
+- Adapters other than the CLI (the Lambda adapter) do not render a map.
+- Changing the symbols, the empty line or the row order requires updating this
+  ADR and the renderer tests.
