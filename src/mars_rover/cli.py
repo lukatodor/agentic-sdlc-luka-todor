@@ -4,10 +4,37 @@ from pathlib import Path
 
 from mars_rover.executor import execute
 from mars_rover.mission import InvalidMissionError, Mission
+from mars_rover.rover import RoverState
+
+_ARROWS = {"N": "^", "E": ">", "S": "v", "W": "<"}
 
 
-def render_map(mission: Mission, result, visited) -> str:
-    return ". . . . .\n" ". . # . .\n" ". . . # .\n" "S * * ^ ."
+def render_map(
+    mission: Mission,
+    result: RoverState,
+    visited: list[tuple[int, int]],
+) -> str:
+    obstacles = mission.grid.obstacles
+    start = (mission.start.x, mission.start.y)
+    final = (result.x, result.y)
+    rows = []
+    for y in range(mission.grid.height - 1, -1, -1):
+        row = []
+        for x in range(mission.grid.width):
+            cell = (x, y)
+            if cell in obstacles:
+                symbol = "#"
+            elif cell == start:
+                symbol = "S"
+            elif cell == final:
+                symbol = _ARROWS[result.heading.value]
+            elif cell in visited:
+                symbol = "*"
+            else:
+                symbol = "."
+            row.append(symbol)
+        rows.append(" ".join(row))
+    return "\n".join(rows)
 
 
 def run_mission_file(path: str) -> str:
