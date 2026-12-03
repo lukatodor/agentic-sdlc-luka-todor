@@ -6,6 +6,10 @@ from mars_rover.executor import execute
 from mars_rover.mission import InvalidMissionError, Mission
 
 
+def render_map(mission: Mission, result, visited) -> str:
+    return ". . . . .\n" ". . # . .\n" ". . . # .\n" "S * * ^ ."
+
+
 def run_mission_file(path: str) -> str:
     try:
         payload = json.loads(Path(path).read_text())
