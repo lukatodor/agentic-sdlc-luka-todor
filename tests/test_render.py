@@ -36,3 +36,29 @@ def test_cli_be_003_2_s2_given_blocked_when_rendered_then_start_unchanged():
 
     # THEN
     assert rendered == (". . . . .\n" ". # . . .\n" ". S > . .\n" ". . . . .")
+
+
+def test_cli_be_003_2_s3_given_square_when_rendered_then_arrow_wins():
+    # GIVEN
+    mission = Mission(
+        grid=GridRules(width=5, height=4, obstacles=frozenset()),
+        start=RoverState(x=1, y=1, heading=Heading.N),
+        commands="FFRFFRFFRFFR",
+    )
+    result = RoverState(x=1, y=1, heading=Heading.N)
+    visited = [
+        (1, 1),
+        (1, 2),
+        (1, 3),
+        (2, 3),
+        (3, 3),
+        (3, 2),
+        (3, 1),
+        (2, 1),
+    ]
+
+    # WHEN
+    rendered = render_map(mission, result, visited)
+
+    # THEN
+    assert rendered == (". * * * .\n" ". * . * .\n" ". ^ * * .\n" ". . . . .")

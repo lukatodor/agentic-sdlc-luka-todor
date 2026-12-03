@@ -24,10 +24,10 @@ def render_map(
             cell = (x, y)
             if cell in obstacles:
                 symbol = "#"
-            elif cell == start:
-                symbol = "S"
             elif cell == final:
                 symbol = _ARROWS[result.heading.value]
+            elif cell == start:
+                symbol = "S"
             elif cell in visited:
                 symbol = "*"
             else:
